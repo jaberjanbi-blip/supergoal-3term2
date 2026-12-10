@@ -4989,5 +4989,185 @@ if(document.readyState==='loading'){
 })();
 
 </script>
+<!-- ═══ Find it in the text · ابحث في النص (added by Teacher Jaber) ═══ -->
+<style id="fit-style">
+.fit-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 14px;border-radius:50px;border:1.5px solid #2A8F8F;background:#fff;color:#1d6f6f;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer;transition:transform .12s,background .12s}
+.fit-btn:hover{transform:translateY(-1px);background:#e8f6f6}
+.fit-btn .fit-ar{font-family:'Tajawal',sans-serif;font-weight:800}
+body.dark .fit-btn{background:transparent;color:#7fd6d6;border-color:#4fb5b5}
+.tf-row .fit-btn{margin:8px 0 0}
+.rd-sent.fit-hl,.fit-hl{background:#ffe27a!important;color:#1b1400!important;border-radius:6px;box-shadow:0 0 0 3px #ffd23f;animation:fitPulse 1.2s ease 2}
+.fit-hl *{color:#1b1400!important}
+@keyframes fitPulse{50%{box-shadow:0 0 0 8px #ffd23f55}}
+#fit-back{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:8px;padding:12px 22px;border:0;border-radius:50px;background:#1C3557;color:#fff;font:inherit;font-weight:800;font-size:.95rem;box-shadow:0 8px 24px #0004;cursor:pointer;white-space:nowrap;max-width:calc(100vw - 24px)}
+@media (max-width:480px){#fit-back{font-size:.85rem;padding:11px 18px}}
+#fit-back.show{display:inline-flex}
+#fit-back .fit-ar{font-family:'Tajawal',sans-serif}
+@media (prefers-reduced-motion:reduce){.fit-hl{animation:none}}
+</style>
+<button id="fit-back" type="button">↩ Back to the question · <span class="fit-ar">رجوع للسؤال</span></button>
+<script id="fit-script">
+(function(){
+  var STOP = 'a an the and or but so to of in on at for from by with about as is are was were be been being am do does did have has had it its this that these those they them their there he she his her we our you your i my me not no yes can could will would should must may might what which who whom whose why how when where than then also very just only more most much many some any all each every into out up down over after before while because if according passage text writer says said true false following mainly infer inferred probably likely'.split(' ');
+  var STOPSET = {}; STOP.forEach(function(w){ STOPSET[w]=1; });
+  function stem(w){ return w.replace(/'s$/,'').replace(/(ies)$/,'y').replace(/(ing|ed|es|s)$/,'').slice(0,7); }
+  function toks(t){ return (String(t||'').toLowerCase().match(/[a-z0-9']+/g)||[]).filter(function(w){return !STOPSET[w] && w.length>1;}).map(stem); }
+  function quotes(t){ var m = String(t||'').match(/["“]([^"”]{6,})["”]/g)||[]; return m.map(function(x){return x.slice(1,-1);}); }
+
+  var SENTS = null, IDF = {};
+  function sentences(){
+    if (SENTS) return SENTS;
+    var panels = [].slice.call(document.querySelectorAll('[id^="panel-reading"]'));
+    if (!panels.length) panels = [document];
+    var list = [];
+    panels.forEach(function(panel){
+      var l = [].slice.call(panel.querySelectorAll('.rd-sent')).filter(function(e){ return !/^titleSent/.test(e.id) && !e.closest('.fit-skip'); });
+      if (l.length < 3){ // passage not split into sentences: split it now
+        var body = panel.querySelector('#readingBody') || panel.querySelector('.reading-text,.passage');
+        if (body) l = splitBody(body);
+      }
+      list = list.concat(l);
+    });
+    SENTS = list.map(function(el){ return {el:el, text:el.textContent, t:toks(el.textContent)}; });
+    var N = SENTS.length;
+    SENTS.forEach(function(s){ var seen={}; s.t.forEach(function(w){ if(!seen[w]){ seen[w]=1; IDF[w]=(IDF[w]||0)+1; } }); });
+    Object.keys(IDF).forEach(function(w){ IDF[w] = Math.log(1 + N/IDF[w]); });
+    return SENTS;
+  }
+  function splitBody(body){
+    var out = [];
+    var walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, null);
+    var nodes = []; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(n){
+      if (!n.textContent.trim() || n.parentElement.closest('button,script,style,audio')) return;
+      var parts = n.textContent.match(/[^.!?]+[.!?]+["”']?\s*|[^.!?]+$/g) || [n.textContent];
+      var frag = document.createDocumentFragment();
+      parts.forEach(function(p){
+        if (!p.trim()){ frag.appendChild(document.createTextNode(p)); return; }
+        var sp = document.createElement('span'); sp.className='fit-sent'; sp.textContent=p; frag.appendChild(sp); out.push(sp);
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+    return out;
+  }
+  function best(query, quoteList, howMany){
+    var S = sentences(); if (!S.length) return [];
+    var q = toks(query), qs = {}; q.forEach(function(w){ qs[w]=1; });
+    var scored = S.map(function(s,i){
+      var sc = 0, has = {}; s.t.forEach(function(w){ has[w]=1; });
+      Object.keys(qs).forEach(function(w){ if(has[w]) sc += (IDF[w]||1); });
+      (quoteList||[]).forEach(function(qt){
+        var a = qt.toLowerCase().replace(/[^a-z0-9 ]/g,'').trim(), b = s.text.toLowerCase().replace(/[^a-z0-9 ]/g,'');
+        if (a && b.indexOf(a) > -1) sc += 50;
+      });
+      return {i:i, sc:sc};
+    }).sort(function(a,b){ return b.sc-a.sc; });
+    if (scored[0].sc < 2.2) return [];
+    // Show an answer AREA (2-3 sentences), not the exact sentence, so the student still has to find the answer.
+    var top = scored[0].i, byI = {}; scored.forEach(function(x){ byI[x.i]=x.sc; });
+    function same(j){ return j>=0 && j<S.length && S[j].el.closest('.panel') === S[top].el.closest('.panel'); }
+    function para(j){ return same(j) && S[j].el.parentElement === S[top].el.parentElement; }
+    var prev = para(top-1) ? top-1 : null, next = para(top+1) ? top+1 : null;
+    if (prev===null && next===null){ prev = same(top-1) ? top-1 : null; next = same(top+1) ? top+1 : null; }
+    var area = [top];
+    if (prev!==null && next!==null){
+      var ps = byI[prev]||0, ns = byI[next]||0;
+      if (howMany > 1 || (ps > 0 && ns > 0)) area = [prev, top, next];          // three sentences
+      else area = ps > ns ? [prev, top] : (ns > ps ? [top, next] : ((top % 2) ? [prev, top] : [top, next]));
+    } else if (prev!==null) area = [prev, top];
+    else if (next!==null) area = [top, next];
+    var picks = area.map(function(i){ return {i:i}; });
+    return picks.map(function(p){ return S[p.i].el; });
+  }
+
+  function has(name){ try { return eval('typeof '+name) !== 'undefined'; } catch(e){ return false; } }
+  function get(name){ try { return eval(name); } catch(e){ return null; } }
+
+  // Which questions get the button: [element id prefix, data array, query builder, sentences]
+  var TARGETS = [
+    ['mcqBlock', 'mcqData', function(d){ return [d.q+' '+d.opts[d.correct]+' '+(d.fb||''), quotes(d.fb)]; }, 1],
+    ['tfRow', 'tfData', function(d){ return [d.s+' '+(d.why||''), quotes(d.why)]; }, 1],
+    ['detailsRow', 'detailsData', function(d){ return [d.s+' '+(d.why||''), quotes(d.why)]; }, 1],
+    ['inferenceBlock', 'inferenceData', function(d){ return [d.q+' '+d.opts[d.correct]+' '+(d.fb||''), quotes(d.fb)]; }, 2],
+    ['masterBlock', 'masterData', function(d){ return d.type==='tf' ? [d.s, []] : [d.q+' '+d.opts[d.correct], []]; }, 1]
+  ];
+
+  var VOCABQ = /arabic meaning|meaning of|which word means|which word is|what does .{1,30} mean\b|synonym|opposite of|closest in meaning|word means|mainly about|main idea|best title|common theme|purpose of the/i;
+  var back = null, origin = null;
+  function clearHl(){ [].slice.call(document.querySelectorAll('.fit-hl')).forEach(function(e){ e.classList.remove('fit-hl'); }); }
+  function go(els, fromEl){
+    var panel = fromEl.closest('.panel');
+    origin = {tab: panel ? panel.id.replace('panel-','') : null, el: fromEl, y: window.scrollY};
+    clearHl();
+    var rp = els[0].closest('.panel');
+    if (rp && typeof showTab === 'function') showTab(rp.id.replace('panel-',''));
+    setTimeout(function(){
+      els.forEach(function(e){ e.classList.add('fit-hl'); });
+      els[0].scrollIntoView({behavior:'smooth', block:'center'});
+      back.classList.add('show');
+    }, 380);
+  }
+  function goBack(){
+    back.classList.remove('show'); clearHl();
+    if (!origin) return;
+    if (origin.tab && typeof showTab === 'function') showTab(origin.tab);
+    var el = origin.el;
+    setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'center'}); }, 380);
+  }
+
+  function makeBtn(els, host){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fit-btn';
+    b.innerHTML = '🔍 Find it in the text · <span class="fit-ar">ابحث في النص</span>';
+    b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); go(els, host); });
+    return b;
+  }
+  function attach(){
+    TARGETS.forEach(function(t){
+      if (!has(t[1])) return;
+      var data = get(t[1]) || [];
+      data.forEach(function(d, i){
+        var host = document.getElementById(t[0]+i);
+        if (!host || host.querySelector(':scope > .fit-btn')) return;
+        if (VOCABQ.test(d.q || '')) return;
+        var qb = t[2](d), els = best(qb[0], qb[1], /\binfer/i.test(d.s||d.q||'') ? 2 : t[3]);
+        if (!els.length) return;
+        host.appendChild(makeBtn(els, host));
+      });
+    });
+    // After-reading True/False rows reuse tfData through AR_IDX
+    if (has('AR_IDX') && has('tfData')){
+      get('AR_IDX').forEach(function(ti, n){
+        var host = document.getElementById('arRow'+n), d = get('tfData')[ti];
+        if (!host || !d || host.querySelector(':scope > .fit-btn')) return;
+        var els = best(d.s+' '+(d.why||''), quotes(d.why), 1); if (els.length) host.appendChild(makeBtn(els, host));
+      });
+    }
+    // Open questions: highlight the sentences the model answer is built on
+    if (has('openData')){
+      get('openData').forEach(function(o, i){
+        var ta = document.getElementById('openTA'+i), host = ta && ta.closest('.open-q');
+        if (!host || host.querySelector(':scope > .fit-btn')) return;
+        var els = best(o.q+' '+o.model, quotes(o.model), 2); if (els.length) host.insertBefore(makeBtn(els, host), ta);
+      });
+    }
+  }
+  window.__fitMap = function(){ // for checking: question -> sentence
+    var out = []; [].slice.call(document.querySelectorAll('.fit-btn')).forEach(function(b){ out.push(b.parentElement.id || 'open'); }); return out;
+  };
+
+  function init(){
+    back = document.getElementById('fit-back');
+    back.addEventListener('click', goBack);
+    attach();
+    var pending = null;
+    new MutationObserver(function(){ clearTimeout(pending); pending = setTimeout(attach, 120); })
+      .observe(document.body, {childList:true, subtree:true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(init, 300); });
+  else setTimeout(init, 300);
+})();
+</script>
+<!-- ═══ end Find it in the text ═══ -->
 </body>
 </html>

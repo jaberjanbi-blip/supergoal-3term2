@@ -62,6 +62,14 @@ h2{font:400 24px/1.4 Lalezar,LalezarL,Alexandria,sans-serif;margin-bottom:8px}
 .btn{flex:1;min-height:58px;display:grid;place-items:center;border:4px solid var(--ink);border-radius:18px;background:var(--paper);box-shadow:0 5px 0 var(--ink);padding:4px 12px;font:400 23px/1.2 Lalezar,LalezarL,Alexandria,sans-serif}
 .btn.main{flex:1.7;background:var(--blue);color:#fff}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}.btn:disabled{background:#E8D79A;color:#6B5B22;border-color:#8A7429;box-shadow:none;cursor:default}
 body[data-v=home] #bot-hold{width:150px}body[data-v=quiz] #bot-hold{width:84px}
+/* the ways on the first screen */
+#work h1+.pickrow{margin-top:14px}
+.pickrow{display:flex;gap:8px;margin:0 0 14px;align-items:stretch}
+.pickone{flex:1;min-width:0;display:flex;align-items:center;gap:14px;text-align:right;background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:14px;cursor:pointer}
+.pickone svg{flex:none;width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pickone b{display:block;font-weight:700;font-size:21px;line-height:1.4}.pickone small{display:block;font-size:17px;line-height:1.5}
+.anew{flex:none;background:none;border:3px solid var(--ink);border-radius:18px;padding:8px 10px;font-size:16px;font-weight:700;cursor:pointer}
+.pickone.hot{background:var(--blue);color:#fff}.pickone.hot svg{stroke:#fff}
 @media(max-width:350px){.opts{grid-template-columns:1fr}#bot-hold{width:84px}}
 @media(min-width:900px){
   body{font-size:20px}
@@ -71,6 +79,7 @@ body[data-v=home] #bot-hold{width:150px}body[data-v=quiz] #bot-hold{width:84px}
   .say::before{right:50%;bottom:-18px;border-width:18px 12px 0;border-color:var(--ink) transparent transparent}.say::after{right:calc(50% + 3px);bottom:-11px;border-width:14px 9px 0;border-color:var(--paper) transparent transparent}
   .line{font-size:20px}.say .eng{font-size:27px}#work{padding:28px 0}h1{font-size:60px}h2{font-size:30px}.lead{font-size:23px}
   .tile{font-size:24px;line-height:36px;padding:7px 17px}.held{font-size:22px}.built{min-height:96px;padding:16px}.card .eng{font-size:36px}.q{font-size:34px;padding:22px 26px}.opt{font-size:23px;min-height:72px}.hint,.why{font-size:21px}
+  .pickone{padding:22px}.pickone b{font-size:27px}.pickone small{font-size:20px}
   #bar{padding-bottom:28px}.btn{max-width:360px;font-size:27px;min-height:66px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -87,14 +96,9 @@ body[data-v=home] #bot-hold{width:150px}body[data-v=quiz] #bot-hold{width:84px}
 .q.gap{text-align:center;font-size:32px;letter-spacing:.04em}.q.sen .blank{letter-spacing:0}
 .emo{font-size:96px;line-height:1.25}
 .q.pic{text-align:center;padding:12px}.q.pic svg{height:120px;margin:0 auto;max-width:100%}
-.pickrow{display:flex;gap:8px;margin:0 0 14px;align-items:stretch}
-.pickone{flex:1;min-width:0;display:flex;align-items:center;gap:14px;text-align:right;background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:14px;cursor:pointer}
-.pickone svg{flex:none;width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.pickone b{display:block;font-weight:700;font-size:21px;line-height:1.4}.pickone small{display:block;font-size:17px;line-height:1.5}
-.anew{flex:none;background:none;border:3px solid var(--ink);border-radius:18px;padding:8px 10px;font-size:16px;font-weight:700;cursor:pointer}
 .mid{text-align:center}
 .left{font-size:17px}
-@media(min-width:900px){.slots{padding:20px;gap:8px}.slot{max-width:60px;height:66px;font-size:36px;line-height:60px}.letters .tile{width:60px}.cue{font-size:30px}.q.word,.q.gap{font-size:46px}.pickone{padding:22px}.pickone b{font-size:27px}.pickone small{font-size:20px}.q.pic svg{height:170px}.left{font-size:20px}}
+@media(min-width:900px){.slots{padding:20px;gap:8px}.slot{max-width:60px;height:66px;font-size:36px;line-height:60px}.letters .tile{width:60px}.cue{font-size:30px}.q.word,.q.gap{font-size:46px}.q.pic svg{height:170px}.left{font-size:20px}}
 </style></head>
 <body>
 <div id="app">
@@ -197,7 +201,7 @@ const Bot = (() => {
 </script>
 <script>// فهمان for one student on a phone, opened from a vocabulary lesson: only the words of that unit. Made from ../../source/solo.js (the grammar lessons).
 // A round = he uses two wrong words and the student spells the right ones, then 10 questions. New questions come first, up to 3 missed ones come back.
-// The test of all words = one question for every word and expression of the unit. Its place is saved apart from the round's. The questions have the forms of the central exam (exam.py). Nothing here touches the class game or the grammar icon's saved places.
+// The questions at once = the same 10 questions without his words (st.ask). The test of all words = one question for every word and expression of the unit. Its place is saved apart from the round's. The questions have the forms of the central exam (exam.py). Nothing here touches the class game or the grammar icon's saved places.
 const $ = q => document.querySelector(q);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ar = s => esc(s).replace(/【([^】]*)】/g, '<bdi dir="ltr" lang="en">$1</bdi>');
@@ -218,17 +222,18 @@ const KEY = 'fahman-solo-words', PER = 10, OLD = 3, TRIES = 3;
 const rid = (() => { let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {} return Object.prototype.hasOwnProperty.call(UNITS, h) ? h : ''; })();
 const R = UNITS[rid];
 let all = {}; try { all = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-const st = all[rid] = Object.assign({ run: null, full: null, seen: [], miss: [], done: [], best: null, bestAll: null }, all[rid]);
+const st = all[rid] = Object.assign({ run: null, ask: null, full: null, seen: [], miss: [], done: [], best: null, bestAll: null }, all[rid]);
 const save = () => { if (!R) return; try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {} };
 const Q = R ? R.q : {}, POOL = Object.keys(Q).map(Number), NS = R ? Object.keys(R.fix).map(Number) : [], FX = k => R.fix[parseInt(k)][k.slice(-1)];
 st.seen = st.seen.filter(k => Q[k]); st.miss = st.miss.filter(k => Q[k]); st.done = st.done.filter(n => NS.includes(n));
 const whole = r => r && Array.isArray(r.q) && r.q.length && r.q.every(k => Q[k]) && r.i >= 0 && r.i < (r.v === 'fix' ? 2 : r.q.length);
-if (!(whole(st.full) && st.full.v === 'quiz')) st.full = null;
+for (const p of ['full', 'ask']) if (!(whole(st[p]) && st[p].v === 'quiz')) st[p] = null;
 if (st.run && !(Array.isArray(st.run.q) && st.run.q.length && st.run.q.every(k => Q[k]) && ['fix', 'quiz'].includes(st.run.v) && (st.run.keys || []).every(k => NS.includes(parseInt(k))) && (st.run.v !== 'fix' || st.run.keys && st.run.keys[st.run.i]))) st.run = null;
 
 /* ---------- a round ---------- */
 let S = { v: R ? 'home' : 'none' }, muted = !!all.mute, now = 0, lastGo = -1;
-const keep = () => { if ((S.v === 'fix' || S.v === 'quiz') && S.m !== 'redo') st[S.m === 'all' ? 'full' : 'run'] = S; save(); };
+const keep = () => { if ((S.v === 'fix' || S.v === 'quiz') && S.m !== 'redo') st[slot()] = S; save(); };
+const slot = () => S.m === 'all' ? 'full' : S.m === 'ask' ? 'ask' : 'run';
 const fresh_ = () => POOL.filter(k => !st.seen.includes(k));
 function deal() { // up to 3 missed before, then unseen ones, no word twice while others are left
   if (!fresh_().length && !st.miss.length) st.seen = [];
@@ -289,19 +294,20 @@ const chosen = (x, i) => { // what the word they picked means, when it is one of
 };
 const recap = x => x.k === 'f' || x.k === 't' ? `<p dir="ltr" lang="en">${filled(x, true)}</p><p>${ar(means(x))}</p>` : x.k === 'w' && kind(x) !== KIND.w ? `<p dir="ltr" lang="en">${esc(x.q)}<br><b>${esc(x.o[x.a])}</b></p><p>${ar(means(x))}</p>`
   : x.k === 'o' ? `<p dir="ltr" lang="en"><b>${esc(x.o[x.a])}</b></p><p>${ar(x.y)}</p>` : `<p dir="ltr" lang="en"><b>${esc(R.w[x.w][0])}</b></p><p>${x.k === 'g' ? ar(means(x)) : esc(R.w[x.w][1])}</p>`;
-const card = (a, icon, t, s, again) => `<div class="pickrow">${btn(a, `${icon}<span><b>${t}</b><small>${s}</small></span>`, 'pickone')}${again ? btn(again, 'من جديد', 'anew') : ''}</div>`;
+const card = (a, icon, t, s, again, c = '') => `<div class="pickrow">${btn(a, `${icon}<span><b>${t}</b><small>${s}</small></span>`, 'pickone' + c)}${again ? btn(again, 'من جديد', 'anew') : ''}</div>`;
 const bubble = (html, tone = '') => `<div class="say ${tone}">${html}</div>`;
 const talk = k => bubble(`<p class="line">${ar(CLIPS[k].t)}</p>`);
 const V = {
   none: () => ({ b: bubble('<p class="line">افتحني من درس الكلمات، وأنا أغلط لك في كلماته!</p>'), w: '', f: '' }),
   home() {
-    const r = st.run, f = st.full, n = R.w.length, seen = POOL.length - fresh_().length, best = (b, t) => b ? `<p class="best">${t} <b>${b[0]} من ${b[1]}</b></p>` : '';
+    const r = st.run, q = st.ask, f = st.full, n = R.w.length, next = Math.min(PER, fresh_().length + st.miss.length || POOL.length), seen = POOL.length - fresh_().length, best = (b, t) => b ? `<p class="best">${t} <b>${b[0]} من ${b[1]}</b></p>` : '';
     return { b: bubble('<p class="line">أنا فهمان! وكلمات هالوحدة حافظها كلها، ما أغلط فيها أبد!</p>'),
       w: `<h1>${ar(R.t)}</h1>
-        ${card(r ? 'resume' : 'fix', ICON.bot, r ? 'كمّل جولتك مع فهمان' : 'صحّح لفهمان', r ? r.v === 'fix' ? `الكلمة ${r.i + 1} من ${r.keys.length}` : `السؤال ${r.i + 1} من ${r.q.length}` : 'جولة قصيرة: كلمتين و10 أسئلة', r && 'fix')}
+        ${card(q ? 'resumeAsk' : 'quiz', ICON.list, q ? 'كمّل الأسئلة' : 'الأسئلة على طول', q ? `السؤال ${q.i + 1} من ${q.q.length}` : `${questions(next)}، بدون تصحيح لفهمان`, q && 'quiz', ' hot')}
         ${card(f ? 'resumeAll' : 'all', ICON.list, f ? 'كمّل اختبار كل الكلمات والعبارات' : 'اختبار كل الكلمات والعبارات', f ? `السؤال ${f.i + 1} من ${f.q.length}` : `${questions(n)}، سؤال لكل كلمة وعبارة`, f && 'all')}
-        ${best(st.best, 'أحسن جولة لك:')}${best(st.bestAll, 'أحسن اختبار لك:')}
-        ${seen ? `<p class="left">${seen === POOL.length ? 'مرّيت على كل أسئلة الوحدة!' : `مرّيت على <b>${seen}</b> من ${questions(POOL.length)}.`}${st.miss.length ? ` باقي لك ${questions(st.miss.length)} غلطت فيها، وترجع لك مع الجولة.` : ''}</p>` : ''}`, f: '' };
+        ${card(r ? 'resume' : 'fix', ICON.bot, r ? 'كمّل مع فهمان' : 'صحّح لفهمان أول', r ? r.v === 'fix' ? `الكلمة ${r.i + 1} من ${r.keys.length}` : `السؤال ${r.i + 1} من ${r.q.length}` : `كلمتين، وبعدها ${questions(next)}`, r && 'fix')}
+        ${best(st.best, 'أحسن نتيجة في الأسئلة:')}${best(st.bestAll, 'أحسن نتيجة في اختبار الكل:')}
+        ${seen ? `<p class="left">${seen === POOL.length ? 'مرّيت على كل أسئلة الوحدة!' : `مرّيت على <b>${seen}</b> من ${questions(POOL.length)}.`}${st.miss.length ? ` باقي لك ${questions(st.miss.length)} غلطت فيها، وترجع لك مع الأسئلة.` : ''}</p>` : ''}`, f: '' };
   },
   fix() {
     const k = S.keys[S.i], p = FX(k), b = k.endsWith('b'), over = S.over != null, t = right(k);
@@ -324,7 +330,7 @@ const V = {
   },
   end() {
     const n = S.q.length, r = S.a.filter(Boolean).length, wrong = S.q.filter((k, i) => !S.a[i]), left = fresh_().length, f = S.got.filter(Boolean).length, ALL = S.m === 'all';
-    return { b: talk(S.cheer), w: `${ALL ? `<h2 class="mid">نتيجة اختبار كل الكلمات والعبارات</h2>` : ''}<h1 class="score"><b>${r}</b> من ${n}</h1>${S.got.length ? `<p class="lead">${f ? `وصحّحت لفهمان ${slips(f)}${f < S.got.length ? ` من ${S.got.length}` : ''}.` : 'وكلمات فهمان تحتاج مراجعة.'}</p>` : ''}${S.m ? '' : `<p class="left">${left ? `باقي لك ${questions(left)} ما شفتها في هالوحدة.` : 'مرّيت على كل أسئلة الوحدة!'}</p>`}
+    return { b: talk(S.cheer), w: `${ALL ? `<h2 class="mid">نتيجة اختبار كل الكلمات والعبارات</h2>` : ''}<h1 class="score"><b>${r}</b> من ${n}</h1>${S.got.length ? `<p class="lead">${f ? `وصحّحت لفهمان ${slips(f)}${f < S.got.length ? ` من ${S.got.length}` : ''}.` : 'وكلمات فهمان تحتاج مراجعة.'}</p>` : ''}${S.m && S.m !== 'ask' ? '' : `<p class="left">${left ? `باقي لك ${questions(left)} ما شفتها في هالوحدة.` : 'مرّيت على كل أسئلة الوحدة!'}</p>`}
         ${wrong.length ? `<h2>راجع هذي:</h2><ul class="wrong">${wrong.map(k => `<li>${recap(Q[k])}</li>`).join('')}</ul>` : '<p class="lead">ولا غلطة! كلماتك قوية.</p>'}`,
       f: wrong.length ? btn('redo', 'أعد الغلط بس', 'btn main') + btn('home', 'الرئيسية', 'btn') : btn('home', 'الرئيسية', 'btn main') + btn('close', 'ارجع للدرس', 'btn') };
   }
@@ -357,6 +363,7 @@ const ACT = {
   mute() { muted = !muted; all.mute = muted ? 1 : 0; save(); if (muted) hush(); draw('[data-a=mute]'); },
   again() { voice(); },
   resume() { go(JSON.parse(JSON.stringify(st.run))); },
+  resumeAsk() { go(JSON.parse(JSON.stringify(st.ask))); }, quiz: () => startQuiz(null, 'ask'),
   fix: startRound, all: () => startQuiz(dealAll(), 'all'), resumeAll() { go(JSON.parse(JSON.stringify(st.full))); }, redo: () => startQuiz(shuffle(S.q.filter((k, i) => !S.a[i])), 'redo'), home: () => go({ v: 'home' }),
   in(v) { if (S.v !== 'fix' || S.over != null || S.put.includes(+v)) return; const i = S.put.indexOf(null); if (i < 0) return; S.put[i] = +v; S.no = 0; keep(); draw(S.put.includes(null) ? '[data-a=in]' : '[data-a=check]'); },
   out(v) { if (S.v !== 'fix' || S.over != null || S.set.includes(+v)) return; const t = S.put[+v]; S.put[+v] = null; S.no = 0; keep(); draw(`[data-a=in][data-v="${t}"]`); },
@@ -385,7 +392,7 @@ const ACT = {
     if (S.v !== 'quiz' || S.pick == null) return;
     if (S.i + 1 < S.q.length) return go({ ...S, i: S.i + 1, pick: null });
     const r = S.a.filter(Boolean).length, n = S.q.length, B = S.m === 'all' ? 'bestAll' : 'best'; // going over missed questions is no new best
-    if (S.m !== 'redo') { st[S.m === 'all' ? 'full' : 'run'] = null; if (!st[B] || r / n > st[B][0] / st[B][1]) st[B] = [r, n]; }
+    if (S.m !== 'redo') { st[slot()] = null; if (!st[B] || r / n > st[B][0] / st[B][1]) st[B] = [r, n]; }
     go({ ...S, v: 'end', cheer: r === n ? 'l28' : r / n >= .5 ? 'mid' : 'low' });
   }
 };

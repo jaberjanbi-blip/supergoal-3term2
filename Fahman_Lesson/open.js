@@ -11,9 +11,9 @@
     if (box) return;
     from = a; document.querySelectorAll('video,audio').forEach(v => v.pause()); try { speechSynthesis.cancel(); } catch (e) {}
     box = document.createElement('div');
-    box.style.cssText = 'position:fixed;inset:0;height:100dvh;z-index:2147483000;background:#FFCF3F';
+    box.style.cssText = 'position:fixed;inset:0;height:100dvh;z-index:2147483000;background:' + (a.dataset.bg || '#FFCF3F');
     const f = document.createElement('iframe'); f.title = 'فهمان'; f.allow = 'autoplay'; f.src = a.getAttribute('href');
-    f.style.cssText = 'display:block;width:100%;height:100%;border:0;background:#FFCF3F'; f.onload = () => { try { f.contentWindow.focus(); } catch (e) {} };
+    f.style.cssText = 'display:block;width:100%;height:100%;border:0;background:' + (a.dataset.bg || '#FFCF3F'); f.onload = () => { try { f.contentWindow.focus(); } catch (e) {} };
     box.append(f); document.body.append(box); lock(true);
     if (window.top === window) try { history.pushState({ fahman: 1 }, ''); pushed = true; } catch (e) {} // the phone's back button closes him, not the lesson
   }

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="tj"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فهمان في الدرس</title>
+<script>try{const t=localStorage.getItem('tj_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>@font-face{font-family:'Readex Pro';font-weight:160 700;font-display:swap;src:url(fonts/readex-pro-arabic-wght-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Readex Pro';font-weight:160 700;font-display:swap;src:url(fonts/readex-pro-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+2012-206F,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{--ink:#17203D;--sun:#FFCF3F;--sand:#F4B92A;--paper:#FFFFFF;--red:#D61F38;--green:#0A7A42;--blue:#3157E0;--soft:#FFF4CF;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--sun);-webkit-text-size-adjust:100%}
+body{background:var(--sun);color:var(--ink);font:500 18px/1.6 Alexandria,Lexend,system-ui,sans-serif;overflow-x:clip}
+bdi,[lang=en]{font-family:Lexend,Alexandria,system-ui,sans-serif}
+bdi{unicode-bidi:isolate}
+button,.btn{font:inherit;color:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+#app{min-height:100vh;min-height:100dvh;max-width:560px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column}
+#top{position:sticky;top:0;z-index:2;background:var(--sun);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 14px}
+#top p{white-space:nowrap;font:400 21px/1.2 Lalezar,LalezarL,Alexandria,sans-serif}
+.pill{flex:none;display:flex;align-items:center;gap:2px;height:44px;padding:0 6px 0 14px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);font:400 20px/1 Lalezar,LalezarL,Alexandria,sans-serif}
+.pill.ic{padding:0 8px}
+svg{display:block}.pill svg,.snd svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.prog{position:absolute;left:0;right:0;bottom:0;height:7px;border-radius:9px;background:#E5B21F;overflow:hidden}.prog i{position:absolute;right:0;top:0;bottom:0;background:var(--ink);border-radius:9px}
+#scene{display:flex;flex-direction:row-reverse;align-items:flex-end;gap:8px;padding-top:16px}
+#bot-hold{flex:none;width:104px}#bot-hold svg{width:100%;height:auto}
+#bubble{flex:1;align-self:center}
+.say{position:relative;background:var(--paper);border:4px solid var(--ink);border-radius:22px;padding:12px 16px}
+.say::before,.say::after{content:"";position:absolute;right:-14px;bottom:26px;border:solid transparent;border-width:9px 0 9px 14px;border-left-color:var(--ink)}
+.say::after{right:-8px;bottom:28px;border-width:7px 0 7px 11px;border-left-color:var(--paper)}
+.line{font-weight:700;font-size:18px;line-height:1.6}
+.eng{font-weight:700;font-size:23px;line-height:1.45;text-align:left}
+.say .eng{margin:2px 0 4px}
+.mean{font-size:16px;line-height:1.6;color:#47506F;flex:1}.low{display:flex;align-items:center;gap:8px;margin-top:4px}
+.snd{flex:none;width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;background:var(--sun);display:grid;place-items:center}
+u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:.13em;text-underline-offset:.14em;text-decoration-skip-ink:none}u.ab{text-decoration-color:var(--blue)}
+.gap{white-space:nowrap}.gap svg{display:inline-block;width:.62em;height:.393em;margin:0 -.175em 0 -.445em;vertical-align:-.245em;overflow:visible}
+#work{flex:1;padding:18px 0 24px}
+h1{font:400 40px/1.25 Lalezar,LalezarL,Alexandria,sans-serif}h1 bdi{font-size:.82em;font-weight:700}
+h2{font:400 24px/1.4 Lalezar,LalezarL,Alexandria,sans-serif;margin-bottom:8px}
+.lead{font-size:19px;line-height:1.75;margin-top:6px}.best{margin-top:12px;display:inline-block;background:var(--soft);border:3px solid var(--ink);border-radius:14px;padding:4px 14px}
+.built{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:74px;padding:10px 12px;border:4px solid var(--ink);border-radius:20px;background:var(--soft)}
+.built.no{border-color:var(--red);background:#FBE3E5}
+.held{font-weight:500;font-size:18px;line-height:1.4;color:#47506F}.blank{letter-spacing:-.05em}.blank.wide{width:120px;height:0;border-bottom:4px dashed #A58A3A;margin:20px 4px 0}
+.tiles{display:flex;flex-wrap:wrap;gap:10px 8px;margin-top:16px}
+.tile{min-height:46px;min-width:46px;padding:5px 13px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:0 4px 0 var(--ink);font-weight:700;font-size:20px;line-height:30px}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.tile.gone{color:transparent;background:none;box-shadow:none;border:3px dashed #C79414}
+.hint,.why{font-weight:700;font-size:18px;line-height:1.7;margin-top:14px}.hint:empty,.why:empty{display:none}.hint{color:#A01225}
+.card{background:var(--paper);border:4px solid var(--ink);border-radius:22px;padding:16px 18px}.card .eng{font-size:27px;line-height:1.4}.card.good h2{color:var(--green)}.card.bad h2{color:var(--red)}
+.eng b,.wrong b{color:var(--green);text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.14em}
+.q{font-size:25px;background:var(--paper);border:4px solid var(--ink);border-radius:22px;padding:14px 18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.opts.long{grid-template-columns:1fr;gap:10px}
+.opt{display:flex;align-items:center;gap:10px;min-height:58px;padding:7px 12px;border:3px solid var(--ink);border-radius:16px;background:var(--paper);box-shadow:0 5px 0 var(--ink);text-align:left;font-weight:700;font-size:19px;line-height:1.35}
+.opt em{flex:none;width:32px;height:32px;border:3px solid var(--ink);border-radius:50%;font-style:normal;font-size:16px;line-height:26px;text-align:center}
+.opt:disabled{cursor:default;color:var(--ink);box-shadow:none}.opt.off{opacity:.62}.opt.ok{background:#CDEFD9;border-color:var(--green)}.opt.ok em{background:var(--green);border-color:var(--green);color:#fff}.opt.no{background:#FBD9DD;border-color:var(--red)}.opt.no em{background:var(--red);border-color:var(--red);color:#fff}
+.score{font-size:44px}.score b{font:700 84px/1.1 Lexend,sans-serif;color:var(--blue)}
+.wrong{list-style:none}.wrong li{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:10px 14px;margin-bottom:10px}.wrong [lang=en]{text-align:left;font-weight:700;font-size:19px;line-height:1.45}.wrong li p+p{font-size:16px}
+.wrong+*,h2+.wrong{margin-top:4px}.lead+h2,.score+h2{margin-top:18px}
+#bar{position:sticky;bottom:0;display:flex;gap:10px;padding:10px 0 calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--sun) 12px)}
+.btn{flex:1;min-height:58px;display:grid;place-items:center;border:4px solid var(--ink);border-radius:18px;background:var(--paper);box-shadow:0 5px 0 var(--ink);padding:4px 12px;font:400 23px/1.2 Lalezar,LalezarL,Alexandria,sans-serif}
+.btn.main{flex:1.7;background:var(--blue);color:#fff}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}.btn:disabled{background:#E8D79A;color:#6B5B22;border-color:#8A7429;box-shadow:none;cursor:default}
+body[data-v=home] #bot-hold{width:150px}body[data-v=quiz] #bot-hold{width:84px}
+/* the ways on the first screen */
+#work h1+.pickrow{margin-top:14px}
+.pickrow{display:flex;gap:8px;margin:0 0 14px;align-items:stretch}
+.pickone{flex:1;min-width:0;display:flex;align-items:center;gap:14px;text-align:right;background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:14px;cursor:pointer}
+.pickone svg{flex:none;width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pickone b{display:block;font-weight:700;font-size:21px;line-height:1.4}.pickone small{display:block;font-size:17px;line-height:1.5}
+.anew{flex:none;background:none;border:3px solid var(--ink);border-radius:18px;padding:8px 10px;font-size:16px;font-weight:700;cursor:pointer}
+.pickone.hot{background:var(--blue);color:#fff}.pickone.hot svg{stroke:#fff}
+@media(max-width:350px){.opts{grid-template-columns:1fr}#bot-hold{width:84px}}
+@media(min-width:900px){
+  body{font-size:20px}
+  #app{--g:max(32px,calc(50vw - 558px));display:block;position:relative;max-width:none;margin:0;padding:0 var(--g)}
+  #scene{position:absolute;right:var(--g);top:92px;width:400px;padding:0;display:block}#work,#bar{margin-right:448px}#work{min-height:calc(100vh - 190px)}
+  #bubble{margin-bottom:24px}#bot-hold,body[data-v] #bot-hold{width:290px;margin:0 auto}
+  .say::before{right:50%;bottom:-18px;border-width:18px 12px 0;border-color:var(--ink) transparent transparent}.say::after{right:calc(50% + 3px);bottom:-11px;border-width:14px 9px 0;border-color:var(--paper) transparent transparent}
+  .line{font-size:20px}.say .eng{font-size:27px}#work{padding:28px 0}h1{font-size:60px}h2{font-size:30px}.lead{font-size:23px}
+  .tile{font-size:24px;line-height:36px;padding:7px 17px}.held{font-size:22px}.built{min-height:96px;padding:16px}.card .eng{font-size:36px}.q{font-size:34px;padding:22px 26px}.opt{font-size:23px;min-height:72px}.hint,.why{font-size:21px}
+  .pickone{padding:22px}.pickone b{font-size:27px}.pickone small{font-size:20px}
+  #bar{padding-bottom:28px}.btn{max-width:360px;font-size:27px;min-height:66px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+html.tj{--ink:#14203F;--mute:#525C78;--line:#D9E1F0;--edge:#7986A5;--bg:#F1F6FF;--paper:#FFFFFF;--sunk:#E9EFF9;--u:#1F5EFF;--u-end:#0A7CA6;--u-deep:#143FC0;--u-soft:#E3ECFF;--u-text:#1A4FDB;--go:#2ADBD8;--red:#C22C4C;--red-soft:#FCEBEF;--green:#14724A;--green-soft:#E3F6EC;--sun:#F1F6FF;--soft:#E9F0FE;--blue:#1A4FDB;--tip:#8A4F00;--sh:0 1px 2px rgba(27,36,64,.06),0 6px 20px rgba(27,36,64,.08);background:var(--bg)}
+@media(prefers-color-scheme:dark){html.tj:not([data-theme=light]){--ink:#F0F3FB;--mute:#B2BBD3;--line:#354061;--edge:#7F8CB0;--bg:#0E1428;--paper:#1B2138;--sunk:#262E4A;--u:#1D50E2;--u-end:#0A6E93;--u-deep:#1238A8;--u-soft:#1D2D58;--u-text:#93B8FF;--go:#34DDD9;--red:#FF8FA5;--red-soft:#3B1C27;--green:#62D29F;--green-soft:#17352A;--sun:#0E1428;--soft:#1C2B4D;--blue:#93B8FF;--tip:#F3BA66;--sh:0 1px 2px rgba(0,0,0,.3);color-scheme:dark}}
+html.tj[data-theme=dark]{--ink:#F0F3FB;--mute:#B2BBD3;--line:#354061;--edge:#7F8CB0;--bg:#0E1428;--paper:#1B2138;--sunk:#262E4A;--u:#1D50E2;--u-end:#0A6E93;--u-deep:#1238A8;--u-soft:#1D2D58;--u-text:#93B8FF;--go:#34DDD9;--red:#FF8FA5;--red-soft:#3B1C27;--green:#62D29F;--green-soft:#17352A;--sun:#0E1428;--soft:#1C2B4D;--blue:#93B8FF;--tip:#F3BA66;--sh:0 1px 2px rgba(0,0,0,.3);color-scheme:dark}
+html.tj body{background:var(--bg);font-family:'Readex Pro',Tahoma,Arial,sans-serif}
+html.tj bdi,html.tj [lang=en]{font-family:inherit}
+html.tj #app{max-width:none;padding:0;--side:max(16px,calc(50vw - 264px))}
+html.tj #top{background:var(--u);color:#fff;padding:9px var(--side) 11px}
+html.tj #top p,html.tj .pill,html.tj h1,html.tj h2,html.tj .btn,html.tj .slot{font-family:inherit;font-weight:700}
+html.tj #top p{font-size:17px}
+html.tj .pill{border:0;background:var(--u-deep);color:#fff;font-size:16px;border-radius:12px}html.tj .pill svg{stroke:#fff;width:22px;height:22px}
+html.tj .prog{background:rgba(255,255,255,.25);height:6px}html.tj .prog i{background:var(--go)}
+html.tj #scene{padding:14px var(--side) 0;background:linear-gradient(var(--u),var(--u-end))}
+html.tj #work{padding:18px var(--side) 24px}
+html.tj #bot-hold svg{margin-bottom:-6px}html.tj #bot>ellipse{fill:rgba(0,0,0,.25)}
+html.tj #bubble{padding-bottom:14px}
+html.tj .say{border:0;border-radius:18px;box-shadow:0 6px 20px rgba(10,20,60,.2)}
+html.tj .say::before{border-left-color:var(--paper);right:-12px}html.tj .say::after{display:none}
+html.tj .line{font-weight:600}html.tj .mean{color:var(--mute)}
+html.tj .eng{font-weight:600}
+html.tj .snd{border:0;background:var(--sunk)}html.tj .snd svg{stroke:var(--ink);width:22px;height:22px}
+html.tj u{text-decoration-color:var(--red)}html.tj u.ab{text-decoration-color:var(--u-text)}
+html.tj h1{font-size:28px;line-height:1.35}html.tj h1 bdi{font-size:1em}html.tj h2{font-size:19px;line-height:1.5}
+html.tj .built{border:2px dashed var(--u-text);border-radius:14px;min-height:66px}html.tj .built.no{background:var(--red-soft);border-color:var(--red)}
+html.tj .held{color:var(--mute)}html.tj .blank.wide{border-color:var(--edge)}
+html.tj .tile{border:2px solid var(--edge);border-radius:12px;box-shadow:0 2px 0 var(--line);font-weight:600;font-size:18px}html.tj .tile:active{transform:none;box-shadow:none}html.tj .tile.gone{border:2px dashed var(--line)}
+html.tj .hint{color:var(--tip);font-weight:600}html.tj .why{font-weight:500}
+html.tj .card{border:0;border-radius:18px;box-shadow:var(--sh)}html.tj .card.good{background:var(--green-soft)}html.tj .card.bad{background:var(--red-soft)}html.tj .card .eng{font-size:23px}
+html.tj .q{border:0;border-radius:18px;box-shadow:var(--sh);font-size:22px}
+html.tj .opt{border:2px solid var(--edge);border-radius:13px;box-shadow:none;font-weight:600;font-size:17px;min-height:52px}html.tj .opt em{border:0;background:var(--u-soft);color:var(--u-text);line-height:32px}
+html.tj .opt:disabled{color:var(--ink)}html.tj .opt.off{opacity:1;color:var(--mute);border-color:var(--line)}html.tj .opt.ok{background:var(--green-soft);color:var(--green)}html.tj .opt.no{background:var(--red-soft);color:var(--red)}html.tj .opt.ok{border-color:var(--green)}html.tj .opt.no{border-color:var(--red)}html.tj .opt.ok em{background:var(--green);color:var(--paper)}html.tj .opt.no em{background:var(--red);color:var(--paper)}
+html.tj .why bdi,html.tj .wrong li p+p bdi{white-space:nowrap}
+html.tj .score{font-size:28px}html.tj .score b{font-family:inherit;font-size:64px}
+html.tj .best{border:0;border-radius:12px}
+html.tj .wrong li{border:0;box-shadow:var(--sh);border-radius:16px}
+html.tj #bar{background:linear-gradient(transparent,var(--bg) 14px);padding-inline:var(--side)}
+html.tj .btn{border:0;border-radius:15px;box-shadow:none;background:var(--sunk);font-size:18px;min-height:54px}html.tj .btn.main{background:var(--go);color:#14203F}html.tj .btn:active{transform:none;box-shadow:none}html.tj .btn:disabled{background:var(--sunk);color:var(--mute)}
+html.tj .pickone,html.tj .anew{border:0;box-shadow:var(--sh);border-radius:18px;background:var(--paper)}html.tj .anew{color:var(--mute)}
+html.tj .pickone svg{stroke:var(--u-text);width:38px;height:38px}html.tj .pickone b{font-size:18px}html.tj .pickone small{font-size:15.5px;color:var(--mute)}
+html.tj .pickone.hot{background:var(--u)}html.tj .pickone.hot svg,html.tj .pickone.hot small{stroke:#fff;color:#fff}
+@media(min-width:900px){
+html.tj #top p{font-size:19px}html.tj #top{padding-inline:var(--g)}html.tj #app{--g:max(32px,calc(50vw - 558px))}html.tj #work{margin:0 calc(var(--g) + 448px) 0 var(--g);padding:28px 0}html.tj #bar{margin:0 calc(var(--g) + 448px) 0 var(--g);padding-inline:0}
+html.tj #scene{position:absolute;top:84px;padding:26px 24px 0;border-radius:22px;background:linear-gradient(var(--u),var(--u-end));overflow:hidden}
+html.tj #bot-hold svg{margin-bottom:-10px}html.tj #bot-hold,html.tj body[data-v] #bot-hold{width:min(250px,calc((100vh - 330px)*.75))}
+html.tj #bubble{margin-bottom:20px;padding:0}html.tj .say::before{right:50%;bottom:-14px;border-width:15px 11px 0;border-color:var(--paper) transparent transparent}
+html.tj .say .eng{font-size:23px}html.tj h1{font-size:36px}html.tj h2{font-size:23px}html.tj .tile{font-size:21px}html.tj .held{font-size:21px}html.tj .card .eng{font-size:28px}html.tj .q{font-size:27px}html.tj .opt{font-size:20px;min-height:60px}html.tj .opt em{line-height:32px}html.tj .hint,html.tj .why{font-size:19px}
+html.tj .pickone{padding:20px}html.tj .pickone b{font-size:22px}html.tj .pickone small{font-size:18px}html.tj .btn{font-size:20px;min-height:58px}
+}
+@media(min-width:900px) and (max-height:620px){html.tj .opts:not(.long){grid-template-columns:repeat(4,1fr)}html.tj .opts.long{grid-template-columns:1fr 1fr}html.tj .opt{font-size:18px}html.tj .why{margin-top:9px;font-size:18px}html.tj .tile{padding:4px 13px;font-size:19px}html.tj #scene{top:70px;padding-top:16px}html.tj #work{padding:16px 0;min-height:calc(100vh - 150px)}html.tj #bubble{margin-bottom:12px}html.tj h1{font-size:30px}html.tj .q{padding:14px 20px;font-size:23px}html.tj .opts{margin-top:10px;gap:9px}html.tj .opt{min-height:50px}html.tj #bar{padding:6px 0 10px}html.tj .btn{min-height:50px}html.tj .built{min-height:70px;padding:10px 12px}}
+/* random student names: names.js. Works on the lesson's colours and on Fahman's */
+.tjn button,.tjn-d button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.tjn svg{width:18px;height:18px;flex:none}
+body.tjn-on .q.tjn-q{position:relative;margin-top:28px}.story-screen .tx.tjn-q{position:relative;padding-top:26px}
+.tjn.pill{position:absolute;top:-23px;right:14px;z-index:2}.story-screen .tjn.pill{top:-17px}
+.tjn.pill button{display:flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:17px;background:#FFCF3F;color:#14203F;font-weight:600;font-size:15px;box-shadow:0 2px 6px rgba(10,20,60,.18);position:relative}.tjn.pill button::after{content:"";position:absolute;inset:-6px 0}
+.tjn.pill button:disabled{opacity:.6;cursor:default}
+.tjn.got,.tjn.ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border-radius:15px;padding:9px 12px;margin-bottom:13px;text-align:right}
+.tjn.got{background:#FFCF3F;color:#14203F}.tjn.ask{border:2px solid var(--line);background:var(--card,var(--paper))}
+.tjn .tjn-c{text-align:right;line-height:1.35;min-height:44px;padding:0 4px;border-radius:10px}.tjn-c b{font-size:17px;font-weight:700;display:block;unicode-bidi:plaintext}.tjn-c small{font-size:13px;font-weight:500}
+.tjn-n{flex:1 1 0;min-width:0;text-align:center;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.got .tjn-n{font-weight:700;font-size:28px}.got .tjn-n[data-long]{font-size:23px}.tjn-n.spin{opacity:.6}.tjn.done{padding:3px 12px}.tjn.done .tjn-n{font-size:20px}
+.tjn-b{display:flex;gap:8px;margin-inline-start:auto}.tjn-b button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border-radius:12px;font-weight:600;font-size:16px;white-space:nowrap;box-shadow:inset 0 0 0 2px currentColor}
+.tjn-b .hot{background:#14203F;color:#FFCF3F;box-shadow:none}.ask .tjn-b .hot{background:#FFCF3F;color:#14203F}.tjn-b button:disabled{opacity:.55;cursor:default}
+.tjn button:focus-visible,.tjn-d button:focus-visible{outline:3px solid var(--que,var(--u-text));outline-offset:2px}
+.tjn-d{position:fixed;inset:0;z-index:130;display:none;background:rgba(10,12,22,.62);padding:16px;overflow-y:auto;direction:rtl;outline:0}.tjn-d.show{display:grid;place-items:center}
+.tjn-s{background:var(--card,var(--paper));color:var(--ink);border-radius:24px;width:min(620px,100%);padding:22px 20px;box-shadow:0 24px 70px rgba(0,0,0,.35);text-align:right;font-size:16px;line-height:1.7}
+.tjn-s h3{font-size:23px;font-weight:700;line-height:1.35;text-align:right!important}.tjn-s .d{color:var(--mute);font-size:15.5px;font-weight:400;margin:0;display:block}.tjn-s .off{margin-top:14px}.tjn-s b{font-weight:700}
+.tjn-s .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.tjn-s .chips button{min-height:46px;padding:4px 15px;border-radius:13px;background:var(--sunk);font-weight:600}.tjn-s .chips small{font-size:13px;font-weight:500;margin-inline-start:7px;display:inline-block}.tjn-s .chips [aria-pressed=true]{background:var(--u);color:#fff}
+.tjn-s .imp{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--sunk);border-radius:15px;padding:12px 14px;margin-top:12px}.tjn-s .imp p{flex:1 1 220px;margin:0}
+.tjn-s label{display:block;margin:16px 0 8px;font-weight:400}.tjn-s .t{display:block;margin-top:14px}
+.tjn-s textarea{display:block;width:100%;box-sizing:border-box;border:2px solid var(--edge);border-radius:15px;background:var(--card,var(--paper));color:var(--ink);font:500 18px/1.9 'Readex Pro',Tahoma,sans-serif;padding:10px 15px;resize:vertical;margin-bottom:6px;text-align:right}.tjn-s textarea:focus{border-color:var(--que,var(--u-text));outline:0}.tjn-s textarea::placeholder{color:var(--mute);opacity:1;font-weight:400}
+.tjn-s .tjn-e{display:flex;gap:10px;margin-top:18px}.tjn-s .tjn-e button,.tjn-s .imp button{min-height:52px;padding:0 20px;border-radius:15px;font-weight:600;font-size:17px;background:var(--sunk)}.tjn-s .tjn-e .hot,.tjn-s .imp button{background:var(--u);color:#fff}.tjn-s .tjn-e .hot{flex:1}.tjn-s [hidden]{display:none}
+.hud .tm.wait{display:flex;align-items:center;gap:5px;background:#FFCF3F;color:#14203F}.hud .tm.wait svg{width:16px;height:16px}
+@media(max-width:640px){.tjn.got .tjn-n{order:-1;flex-basis:100%}.tjn-b button{padding:0 13px}}
+@media(min-width:900px){.got .tjn-n{font-size:36px}.got .tjn-n[data-long]{font-size:28px}.tjn.done .tjn-n{font-size:24px}.tjn.pill button{font-size:15.5px}}
+</style></head>
+<body>
+<div id="app">
+  <header id="top"></header>
+  <section id="scene"><div id="bubble"></div><div id="bot-hold"></div></section>
+  <main id="work"></main>
+  <footer id="bar"></footer>
+</div>
+<script>const RULES={"tag-questions":{"l":"U7_Grammar_1","tabs":[0],"n":[31],"t":"سؤال التأكيد"},"negative-questions":{"l":"U7_Grammar_1","tabs":[2],"n":[32],"t":"الأسئلة المنفية"},"be-able-to":{"l":"U7_Grammar_2","tabs":[0],"n":[33],"t":"【be able to】"},"suggestions":{"l":"U7_Grammar_2","tabs":[2],"n":[34],"t":"تقديم الاقتراحات"}};
+const EXTRA={"31a":"are don't","31b":"isn't does","32a":"Not are","32b":"Aren't Don't","33a":"am will","33b":"was am","34a":"sleeping to","34b":"to giving"};
+const ALSO={"33a":["I was able to beat the computer last year"],"33b":["I will be able to teach you Chinese next week"],"34a":["today let's sleep in class","let's sleep today in class"]};
+const CONTENT={"31":{"rule":"سؤال التأكيد","a":{"wrong":"You are my best friend, are you?","mark":"You are my best friend, [are] you?","right":"You are my best friend, *aren't* you?","line":"فكّر زين قبل ما تجاوب!","mean":"أنت أعز أصدقائي، صح؟","why":"الجملة مثبتة، فالذيل منفي: 【aren't you】."},"b":{"wrong":"My English isn't bad, isn't it?","mark":"My English isn't bad, [isn't] it?","right":"My English isn't bad, *is* it?","line":"آها، فهمت! يعني الذيل منفي دايمًا!","mean":"إنجليزيتي مو سيئة، صح؟","why":"الجملة منفية 【(isn't)】، فالذيل مثبت: 【is it】."},"test":{"k":"c","q":"Huda is at home now, ___?","o":["isn't she","isn't it","doesn't she","is she"],"ok":0,"why":"الجملة مثبتة وفيها 【is】: الذيل 【isn't she】."},"quiz":{"k":"c","q":"They weren't late today, ___?","o":["did they","are they","weren't they","were they"],"ok":3,"why":"الجملة منفية 【(weren't)】: الذيل 【were they】."},"more":[{"k":"c","q":"Khalid plays tennis on Fridays, ___?","o":["does he","don't he","doesn't he","isn't he"],"ok":2,"why":"الفعل 【plays】 مضارع مع 【s】: الذيل 【doesn't he】."},{"k":"c","q":"You didn't see my keys, ___?","o":["do you","did you","didn't you","were you"],"ok":1,"why":"الجملة منفية 【(didn't)】: الذيل 【did you】."},{"k":"c","q":"Your brother can drive, ___?","o":["can't you","doesn't he","can't he","can he"],"ok":2,"why":"الجملة مثبتة وفيها 【can】، و【Your brother】 ضميره 【he】: 【can't he】."},{"k":"x","q":"Reem went to Taif last week, [wasn't she]?","o":["doesn't she","did she","isn't she","didn't she"],"ok":3,"why":"الفعل 【went】 ماضي: الذيل 【didn't she】."},{"k":"x","q":"The test wasn't easy, [wasn't it]?","o":["was it","were it","did it","is it"],"ok":0,"why":"الجملة منفية 【(wasn't)】: الذيل 【was it】."},{"k":"d","q":"A: The shops close at ten, ___? B: Yes, at ten.","o":["doesn't it","don't they","do they","aren't they"],"ok":1,"why":"الفعل 【close】 مضارع، و【The shops】 ضميرها 【they】: 【don't they】."},{"k":"d","q":"A: This soup isn't hot, is it? B: ___","o":["Yes, it isn't. It's cold.","No, it isn't. It's cold.","No, it is. It's cold.","Yes, it is. It's cold."],"ok":1,"why":"الذيل مثبت، فنوافق بـ 【No】: 【No, it isn't】."},{"k":"k","q":"Which sentence is correct?","o":["Omar lives in Abha, doesn't Omar?","Omar lives in Abha, isn't he?","Omar lives in Abha, does he?","Omar lives in Abha, doesn't he?"],"ok":3,"why":"【lives】 معها 【doesn't】، وبدل الاسم نستخدم الضمير 【he】."},{"k":"m","q":"You think Noura was sick yesterday. You want to be sure.","o":["Noura was sick, wasn't she?","Noura wasn't sick, wasn't she?","Noura was sick, isn't she?","Noura was sick, was she?"],"ok":0,"why":"الجملة مثبتة في الماضي 【(was)】: الذيل 【wasn't she】."},{"k":"c","q":"Your parents have seen the new house, ___?","o":["don't they","have they","haven't they","didn't they"],"ok":2,"why":"الجملة مثبتة وفيها 【have seen】: الذيل 【haven't they】."}]},"32":{"rule":"الأسئلة المنفية","a":{"wrong":"Not are you proud of me?","mark":"[Not are] you proud of me?","right":"*Aren't* you proud of me?","line":"ولا مرة قلتوها لي!","mean":"ما أنتم فخورين فيني؟","why":"نبدأ بالفعل المساعد المنفي 【Aren't】، وبعده الفاعل."},"b":{"wrong":"Aren't your teacher like my jokes?","mark":"[Aren't] your teacher like my jokes?","right":"*Doesn't* your teacher like my jokes?","line":"آها، فهمت! يعني 【Aren't】 مع الكل!","mean":"معلمكم ما تعجبه نكتي؟","why":"【your teacher】 مفرد والفعل 【like】، فنبدأ بـ 【Doesn't】."},"test":{"k":"c","q":"___ you hungry? You didn't eat lunch.","o":["Haven't","Didn't","Don't","Aren't"],"ok":3,"why":"【hungry】 صفة، ومع 【you】 نقول 【Aren't】."},"quiz":{"k":"c","q":"___ your sister like chocolate? Everyone loves it!","o":["Isn't","Aren't","Doesn't","Don't"],"ok":2,"why":"الفعل 【like】، و【your sister】 مفرد: 【Doesn't】."},"more":[{"k":"c","q":"___ they visit you last weekend?","o":["Don't","Didn't","Aren't","Haven't"],"ok":1,"why":"【last weekend】 ماضي والفعل 【visit】: 【Didn't】."},{"k":"c","q":"___ Ahmed ever been to Riyadh? It's so close!","o":["Hasn't","Haven't","Didn't","Isn't"],"ok":0,"why":"التصريف الثالث 【been】، و【Ahmed】 مفرد: 【Hasn't】."},{"k":"c","q":"___ it cold outside? You are wearing a T-shirt!","o":["Don't","Aren't","Doesn't","Isn't"],"ok":3,"why":"【cold】 صفة، ومع 【it】 نقول 【Isn't】."},{"k":"x","q":"[Don't] he want a new phone?","o":["Aren't","Doesn't","Haven't","Isn't"],"ok":1,"why":"【he】 مفرد والفعل 【want】: 【Doesn't】."},{"k":"x","q":"[Weren't] you do your homework last night?","o":["Don't","Haven't","Didn't","Aren't"],"ok":2,"why":"【last night】 ماضي والفعل 【do】: 【Didn't】."},{"k":"d","q":"A: Aren't you tired? B: ___ I slept well.","o":["No, I'm not.","No, I am.","Yes, I'm not.","Yes, I am."],"ok":0,"why":"نجيب حسب الحقيقة: نام زين، يعني مو تعبان: 【No, I'm not】."},{"k":"d","q":"A: Don't you like fish? B: ___ I eat it every week.","o":["No, I don't.","Yes, I do.","No, I do.","Yes, I don't."],"ok":1,"why":"نجيب حسب الحقيقة: ياكله كل أسبوع، يعني يحبه: 【Yes, I do】."},{"k":"q","q":"You aren't ready.","o":["You not ready?","Not are you ready?","Aren't you ready?","Don't you ready?"],"ok":2,"why":"الفعل المساعد المنفي 【Aren't】 أول، وبعده الفاعل 【you】."},{"k":"k","q":"Which question is correct?","o":["Haven't they seen this film?","Haven't seen they this film?","Hasn't they seen this film?","Haven't they see this film?"],"ok":0,"why":"【Haven't】 ثم 【they】 ثم التصريف الثالث 【seen】."},{"k":"m","q":"It is snowing, and your friend has no jacket. You are surprised.","o":["Aren't you hot?","Don't you cold?","Haven't you cold?","Aren't you cold?"],"ok":3,"why":"نستغرب إنه مو بردان: 【cold】 صفة، ومعها 【Aren't you】."}]},"33":{"rule":"【be able to】","a":{"wrong":"Last year I am able to beat the computer!","mark":"Last year I [am] able to beat the computer!","right":"Last year I *was* able to beat the computer.","line":"وللحين زعلان مني!","mean":"السنة اللي راحت قدرت أغلب الكمبيوتر.","why":"【Last year】 ماضي، فنقول 【was able to】."},"b":{"wrong":"Next week I was able to teach you Chinese!","mark":"Next week I [was] able to teach you Chinese!","right":"Next week I *will be* able to teach you Chinese.","line":"آها، فهمت! يعني 【was】 مع كل وقت!","mean":"الأسبوع الجاي أقدر أعلمكم صيني.","why":"【Next week】 مستقبل، فنقول 【will be able to】."},"test":{"k":"c","q":"Yesterday Fahad ___ able to finish his homework early.","o":["will be","is","was","were"],"ok":2,"why":"【Yesterday】 ماضي، و【Fahad】 مفرد: 【was】."},"quiz":{"k":"c","q":"Tomorrow we ___ able to watch the match at home.","o":["was","were","weren't","will be"],"ok":3,"why":"【Tomorrow】 مستقبل: 【will be】."},"more":[{"k":"c","q":"The shop is closed now, so I ___ able to buy bread.","o":["am not","wasn't","isn't","weren't"],"ok":0,"why":"【now】 حاضر، والمحل مقفل، ومع 【I】 نقول 【am not】."},{"k":"c","q":"Two years ago Layan ___ able to ride a bike, but now she can.","o":["isn't","wasn't","weren't","won't be"],"ok":1,"why":"【Two years ago】 ماضي، وما كانت تقدر: 【wasn't】."},{"k":"x","q":"Maha is able to [sings] in French.","o":["singing","to sing","sang","sing"],"ok":3,"why":"بعد 【able to】 الفعل المجرد: 【sing】."},{"k":"x","q":"My father [is] able to run very fast when he was twenty.","o":["are","was","will be","were"],"ok":1,"why":"【when he was twenty】 ماضي: 【was】."},{"k":"d","q":"A: ___ you be able to come to my party next Thursday? B: Yes, of course!","o":["Will","Do","Were","Are"],"ok":0,"why":"【next Thursday】 مستقبل، وبعد الفاعل 【be】: نسأل بـ 【Will】."},{"k":"d","q":"A: Were you able to find your phone? B: No, I ___. I looked everywhere.","o":["won't","weren't","wasn't","am not"],"ok":2,"why":"السؤال ماضي 【(Were you)】، والجواب مع 【I】: 【wasn't】."},{"k":"k","q":"Which sentence is correct?","o":["Next year he was able to drive.","Next year he will able to drive.","Next year he will be able to drives.","Next year he will be able to drive."],"ok":3,"why":"المستقبل: 【will be able to】 وبعدها الفعل المجرد."},{"k":"q","q":"She is able to speak Spanish.","o":["Is she able to speak Spanish?","Does she able to speak Spanish?","She able to speak Spanish?","Is she able speak Spanish?"],"ok":0,"why":"نقدّم 【Is】 قبل الفاعل، و【able to】 ما تتغير."},{"k":"n","q":"They were able to hear the teacher.","o":["They didn't able to hear the teacher.","They wasn't able to hear the teacher.","They weren't able to hear the teacher.","They weren't able hear the teacher."],"ok":2,"why":"ننفي 【were】: 【weren't able to】."},{"k":"m","q":"Khalid had a broken leg last month.","o":["He isn't able to play last month.","He wasn't able to play last month.","He was able to play last month.","He won't be able to play last month."],"ok":1,"why":"رجله مكسورة، والوقت ماضي: 【wasn't able to】."}]},"34":{"rule":"تقديم الاقتراحات","a":{"wrong":"Let's sleeping in class today!","mark":"Let's [sleeping] in class today!","right":"Let's *sleep* in class today.","line":"المعلم يحب الهدوء!","mean":"خلونا ننام في الفصل اليوم.","why":"بعد 【Let's】 الفعل المجرد بدون 【ing】: 【sleep】."},"b":{"wrong":"You should to give me your lunch!","mark":"You should [to give] me your lunch!","right":"You should *give* me your lunch.","line":"آها، فهمت! بدون 【ing】، يعني مع 【to】!","mean":"المفروض تعطوني غداكم.","why":"بعد 【should】 الفعل المجرد بدون 【to】: 【give】."},"test":{"k":"c","q":"Why don't we ___ a film tonight?","o":["watch","watching","to watch","watches"],"ok":0,"why":"بعد 【Why don't we】 الفعل المجرد: 【watch】."},"quiz":{"k":"c","q":"You look tired. You ___ go to bed early.","o":["why don't","shouldn't","should","let's"],"ok":2,"why":"ننصح التعبان ينام بدري: 【should】."},"more":[{"k":"c","q":"It's raining. ___ stay at home.","o":["What should","Let's","Shouldn't","Why don't"],"ok":1,"why":"اقتراح لنا كلنا، وبعده الفعل على طول: 【Let's】."},{"k":"c","q":"___ we take a taxi? It's very far.","o":["What should","You could","Let's","Why don't"],"ok":3,"why":"اقتراح على شكل سؤال، وبعده 【we】: 【Why don't】."},{"k":"x","q":"He could [asks] his teacher.","o":["asked","asking","ask","to ask"],"ok":2,"why":"بعد 【could】 الفعل المجرد: 【ask】."},{"k":"x","q":"We shouldn't [to eat] so much sugar.","o":["ate","eating","eats","eat"],"ok":3,"why":"بعد 【shouldn't】 الفعل المجرد: 【eat】."},{"k":"d","q":"A: What ___ I buy for Mum? B: You could buy flowers.","o":["should","am","let's","why don't"],"ok":0,"why":"نطلب اقتراح: 【What should I】 وبعدها الفعل المجرد."},{"k":"d","q":"A: Why don't we play chess? B: ___ I love chess.","o":["Sorry, I can't.","That's a good idea!","Let's read a book instead.","Sorry, I'm busy."],"ok":1,"why":"يحب الشطرنج، يعني يوافق: 【That's a good idea】."},{"k":"d","q":"A: Let's go swimming now. B: ___ I have a lot of homework.","o":["That's a good idea.","OK, that sounds good.","Sorry, I can't.","Sure, good idea."],"ok":2,"why":"عنده واجبات، يعني يرفض بلطف: 【Sorry, I can't】."},{"k":"k","q":"Which sentence is correct?","o":["Why don't you calling your grandfather?","Why don't you to call your grandfather?","Why don't you calls your grandfather?","Why don't you call your grandfather?"],"ok":3,"why":"بعد 【Why don't you】 الفعل المجرد: 【call】."},{"k":"m","q":"Your friend has a toothache. You want to help.","o":["You should seeing a dentist.","You should see a dentist.","Let's to see a dentist.","You shouldn't see a dentist."],"ok":1,"why":"ننصحه يروح لطبيب الأسنان: 【should】 والفعل المجرد 【see】."},{"k":"c","q":"The soup is too hot. You ___ eat it now.","o":["shouldn't","should","let's","could"],"ok":0,"why":"الشوربة حارة، ننصحه ما ياكلها الحين: 【shouldn't】."}]}};
+const CLIPS={"l1":{"e":"3778999875321000000001047345622257955538878921343997320000","t":"أوه! أحس مخي يكبر!"},"l10":{"e":"135686443265226644576555557766984489889999877432000","t":"مخي شحن مية بالمية!"},"l11":{"e":"0236975699888898764210000000246887435445944326840578876533686567632000","t":"صوّروني! هذي لحظة تاريخية!"},"l12":{"e":"025434695306966886677886553100000054276200199430659778657632976851000","t":"دخلت المعلومة، وقفلت عليها الباب!"},"l13":{"e":"1459775423743347653248630000000000068999844994016755320000","t":"لحظة، لحظة... أنا ذكي!"},"l14":{"e":"3459962758857899310257555321000045364345320734699328544654220000","t":"كنت أعرفها، بس استحيت أقول."},"l15":{"e":"012589977785649875432000000000247859734434884116896554893000576432000","t":"قولوا لأمي! ولدها صار عبقري!"},"l16":{"e":"2786766543467389989994088430038954554321000","t":"يا حلاوة الفهم!"},"l17":{"e":"1344563246326885335567888877431000000000006889747888997210540378999798432000","t":"راسي صار حار! المعلومات كثيرة!"},"l18":{"e":"122694003668994000389889743655324672223201210000","t":"بكرة أنا اللي أشرح لكم!"},"l19":{"e":"02368986255466774365246699378485222998633874226402330000","t":"هذي أعلّقها على جدار غرفتي!"},"l2":{"e":"098555542227864988988886333100012298403499200356764321000","t":"يا سلام! صرت أفهم!"},"l20":{"e":"066445845978958676555200000011864002698556655422000","t":"الحقوا عليّ! صرت سريع!"},"l21":{"e":"033346543457575357641279978744589952078776666643000","t":"الإنجليزي صار يخاف مني!"},"l22":{"e":"0446534559876796376369985277421000000045556215876475579711652039955321000","t":"معلومة جديدة! ومكانها في القلب."},"l23":{"e":"36434576028664983299969411027765799765310000000000000000000000002453732467875323675420110210000","t":"لا تمدحوني كثير! امدحوني شوي بس."},"l24":{"e":"0245769886411000000000146898535667985572457700036876796027934962000","t":"خلاص! هذي ما أغلط فيها أبد!"},"l25":{"e":"0136100078888872179752136674423996674993472200785320000","t":"حطوا لي كرسي جنب الأستاذ!"},"l27":{"e":"0004981004720789975644532000000000000000134677742000000024840026304989769601553210000","t":"صفّقوا لي! لا، صفّقوا لكم!"},"l28":{"e":"023365675468899887443001456774289986840039992363247532100","t":"من اليوم نادوني بروفيسور!"},"l29":{"e":"286422299876587642000003039755447887789519931203786896210221000","t":"آها! الحين ركبت في راسي!"},"l3":{"e":"153577678547952213567565302886149332086499960245221000","t":"أنا أصلًا كنت أختبركم!"},"l30":{"e":"0125676488999875320000035754435853899558876544320000","t":"زيدوني! مخي جوعان!"},"l31":{"e":"022399988998875333200002239521057674143222878876567531000","t":"قوووول! جبتها في الزاوية!"},"l32":{"e":"0149943397898588830256321000002355986545784494326855674432100000","t":"سجّلوا عندكم! محد يقدر عليّ!"},"l33":{"e":"014456498232587630396432000000037732676310598306994464863000","t":"أبشركم! نسيت كيف أغلط!"},"l34":{"e":"0222785677899897658301310399853346213322554322111000","t":"خلوني أتفلسف شوي!"},"l35":{"e":"1334656656667765431000000255253168889965698499569878642000","t":"واو! معقولة هذا أنا؟"},"l36":{"e":"023479984115563238999655587022079535521000","t":"راسي صار مكتبة!"},"l37":{"e":"39643587779886048876654200000000037886932998337996504677301764220000","t":"فرحانين فيني؟ أنا فرحان فيكم!"},"l38":{"e":"026520678889718994377546787520000000002987568777612985579677531000","t":"بطاريتي انشحنت! كمّلوا، كمّلوا!"},"l39":{"e":"04898247323864675222100000004577554952578979955786531000","t":"هاتوا الشهادة، وعلّقوها هنا!"},"l4":{"e":"023696977520000000027868532444777773721027998752000","t":"خلاص، أنا الحين دكتور!"},"l40":{"e":"022896445576320000002666306652387659978899865421000","t":"سهلة، مثل شرب الموية!"},"l41":{"e":"0369888999876211000000000798776697100089755431002789999967832465542000","t":"يا ناس! أنا عبقري وما أدري!"},"l42":{"e":"000543434345334483067640069998556766333100019779994327620052005988337997421000","t":"اللي يبغى توقيعي، يوقف في الطابور!"},"l43":{"e":"02772105875200000000430487844597422682223999466775112989687873110000","t":"شفتوا؟ أتعلم أسرع من الصاروخ!"},"l44":{"e":"0452103995354777651049921022897967656222487320110000","t":"تستاهلون كبسة على هالشرح!"},"l45":{"e":"02564479522477533964786420000105789981386945138886100787777665320000","t":"دخلت من أذن، وما طلعت من الثانية!"},"l46":{"e":"02235799997336757789985432245741589677556430168864200000000","t":"اليوم أنام وأنا مرتاح!"},"l47":{"e":"138993229986666432233344455432200000000000796575547322320555463000","t":"حبيت الإنجليزي! لا تعلّمون أحد."},"l48":{"e":"023888666752011289645996310000297234795982223489621000","t":"بعد! بعد! أبغى أصعب!"},"l49":{"e":"0698889895446534466774235533112886679768222449986831000","t":"أنا والإنجليزي صرنا أصحاب!"},"l50":{"e":"1553337996687650365146574666899862158887875610037865210000","t":"الله يعطيكم العافية يا أبطال!"},"l51":{"e":"0236786464029852000596555589967789730386222337963000","t":"شرحكم أحلى من الفسحة!"},"l52":{"e":"04666545953464556200221179422439942998786289522650687687010133110000","t":"أنا أغلط بس عشان أشوف شطارتكم!"},"l53":{"e":"1466543982226876677987764200000002457954345531000","t":"من قدّي اليوم؟ محد!"},"l54":{"e":"0235532258434689757669943026533100002479612266556222797432000000","t":"ما شاء الله عليكم! حافظين الدرس!"},"l55":{"e":"0968765322222100000234579984457224211387542232000","t":"طاخ! راحت الصعبة!"},"l56":{"e":"079788979997650457854432110000000046777863573028898785310000","t":"أنا ما أتعلم، أنا أطير!"},"l57":{"e":"02478898356683430267979743398337940764567754320000","t":"هذي أحكيها لجدتي الليلة!"},"l58":{"e":"02795338636753799785210000000049523498822568768742880100387521000","t":"وقّفوا الجرس! أبغى أتعلم أكثر!"},"l59":{"e":"021112698984386410379985655965421159798455932540047556330000000","t":"الدرجة الكاملة جاية في الطريق!"},"l6":{"e":"02598943663229975554653100000002398425798457525767756885566422000","t":"هذي سهلة! ليش ما قلتوا من أول؟"},"l60":{"e":"05977874631102999767655697245654100000003534778603875321000452018944489666862576237754431000","t":"أنا أستاهل نجمة! وأنتم تستاهلون نجمتين."},"l7":{"e":"026953666630149530000493332006765433698655650046404972256321000","t":"كذا صرت أخطر واحد في الفصل!"},"l8":{"e":"194210762687752247782255897345064225976862000","t":"اكتبوا اسمي في لوحة الشرف!"},"l9":{"e":"024717961018953531000000004422378898778559773022885420000","t":"حفظتها! اسألوني بعد سنة!"},"low":{"e":"03554316859896549979983585107562210038999669765320000000000000000000000000000000000000000002321344101211000","t":"الاختبار هو الغلطان، مو أنا! نعيدها؟"},"mid":{"e":"06999249965441000000000000000000000222321232221123222101202200111002312101100000","t":"نجحت! بس لا تقولون لأمي الدرجة."},"miss":{"e":"26888777500005654544221222111000011124895997259767625743742001100","t":"طيب طيب... بذاكرها في البيت."},"miss10":{"e":"03758788763379999605882488955567532000000354379889963302666765459784001630378977742100","t":"من الغلط نتعلم! وأنا تعلمت كثير."},"miss2":{"e":"123777797324999865654432100000222463333234555427478543973466022533200","t":"أنا فاهم، بس أختبر صبركم."},"miss3":{"e":"012213437887466226998877642000000000000000000000123599443599738964333200","t":"ضاعت مني! بس بلقاها."},"miss4":{"e":"02232222100000000000023554353225554333543200000000000000155588697679996102994776224421000","t":"هذي صعبة! تبي لها كوب عصير."},"miss5":{"e":"000031046446822358731677433476410000000000006999889899496456323795542000","t":"أحد شاف مخي؟ كان هنا قبل شوي!"},"miss6":{"e":"01233335799468752676820003468999985323322531012111022265222221100","t":"هذا الغلط ما ينحسب، صح؟"},"miss7":{"e":"05967644332222242100000000000006779999994689887765200002992227212222100","t":"ولا يهمكم! المرة الجاية نضبطها."},"miss8":{"e":"01148997534421000000000000276589305734369877745447766554669742644430022100","t":"لحظة! أعيد تشغيل مخي وأرجع لكم."},"miss9":{"e":"169975364466332343225861487774110","t":"لا تقولون للأستاذ!"},"r31a":{"e":"0124779878766421039752321005985554320000035676564430000000000000006600158542599876558367679621599987642000"},"r31x":{"e":"0013498986698643008874222007964677532000036856023764221000"},"r31y":{"e":"27954784556536943564666326987897432202147328832200"},"r32a":{"e":"13347966237685574101125658866327765520000000001235999998999767735741278744744431000"},"r32m":{"e":"255533357776677766530038768997864000000002227856675100699997764114886953038975442000000000002896405950267225878961478634776520110000"},"r32x":{"e":"0426965237830013998979731576654000"},"r32y":{"e":"0225779336425694023953258769971688732366787401221000"},"r33m":{"e":"0555333577566666654200486578978754000000000103874577653359999873224785620399985898310000000000000046996121346673063699763339745722521573148425887666664201000"},"r33x":{"e":"23596864211579786867999953994384276423542057088832665477422000"},"r33y":{"e":"2358840323577430040256986753569953862452165403762379865545464201000"},"r34a":{"e":"03489702221497516668772359998320178674321000000000000266665569766765421026523474436854464476763000"},"r34m":{"e":"16654336897777775432002976799886510000000102574799765988887733588764330024776666788965302388768520000000014699625840168332398449876598738965542011000"},"r34x":{"e":"0348970222368327872299873211877953220000"},"r34y":{"e":"0188697339644366487658995497765651122000"},"r31m":{"e":"3664334899877778654200586688878654000000011378658943269998999981388449998877775321000000000000023654456789724645763239977853210000244256543200"},"r33a":{"e":"023798763202466775515977742026965376416632116863037169822377622474200000000003468976454599998378557765666543210000"}};</script>
+<script>// فهمان: an SVG puppet. pose(name) sets the target, step(dt) eases towards it, draw() writes attributes.
+const Bot = (() => {
+  const INK = '#17203D', BODY = '#3157E0', DARK = '#2344BC';
+  const svg = `<svg id="bot" viewBox="0 0 600 800" width="600" height="800" aria-hidden="true">
+  <defs><clipPath id="cb"><path d="M212 424 Q300 398 388 424 L424 698 Q300 726 176 698 Z"/></clipPath>
+  <clipPath id="ch"><rect x="110" y="112" width="380" height="276" rx="92"/></clipPath></defs>
+  <ellipse cx="300" cy="768" rx="196" ry="20" fill="#D99A0B"/>
+  <g stroke="${INK}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="166" y="440" width="268" height="218" rx="54" fill="#E0243A"/>
+    <rect x="236" y="690" width="34" height="50" fill="${INK}"/><rect x="330" y="690" width="34" height="50" fill="${INK}"/>
+    <path d="M276 764 H196 Q190 728 236 726 H276 Z" fill="#E0243A"/><path d="M324 764 H404 Q410 728 364 726 H324 Z" fill="#E0243A"/>
+    <rect x="262" y="378" width="76" height="46" fill="${INK}"/>
+    <path d="M212 424 Q300 398 388 424 L424 698 Q300 726 176 698 Z" fill="#FFFFFF"/>
+    <path d="M356 380 L470 380 L470 740 L392 740 Q376 560 356 400 Z" fill="#D5DCEF" stroke="none" clip-path="url(#cb)"/>
+    <path d="M212 424 Q300 398 388 424 L424 698 Q300 726 176 698 Z" fill="none"/>
+    <path d="M256 412 Q300 452 344 412" fill="none" stroke-width="7"/><path d="M300 434 V500" fill="none" stroke-width="6"/>
+    <path d="M226 422 Q212 520 222 574" fill="none" stroke="${INK}" stroke-width="30"/><path d="M226 424 Q212 520 222 572" fill="none" stroke="#E0243A" stroke-width="15"/>
+    <path d="M374 422 Q388 520 378 574" fill="none" stroke="${INK}" stroke-width="30"/><path d="M374 424 Q388 520 378 572" fill="none" stroke="#E0243A" stroke-width="15"/>
+    <rect x="232" y="592" width="128" height="58" rx="14" fill="#FFFFFF"/><rect x="362" y="610" width="12" height="22" rx="3" fill="${INK}"/>
+  </g>
+  <g id="segs">${[0, 1, 2, 3, 4].map(i => `<rect class="seg" x="${242 + i * 22}" y="602" width="18" height="38" rx="4" fill="#D5DCEF"/>`).join('')}</g>
+  <g id="head"><g stroke="${INK}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(9 300 112)"><path d="M284 116 V46 L300 14 L316 46 V116 Z" fill="#F6D9AE"/><path d="M284 116 V48 H316 V116 Z" fill="#0A8A4B"/><path d="M293 28 L300 14 L307 28 Z" fill="${INK}" stroke-width="5"/></g>
+    <rect x="70" y="206" width="66" height="94" rx="28" fill="#E0243A"/><rect x="464" y="206" width="66" height="94" rx="28" fill="#E0243A"/>
+    <rect x="110" y="112" width="380" height="276" rx="92" fill="${BODY}"/>
+    <path d="M430 100 H500 V400 H130 V356 Q400 380 430 100 Z" fill="${DARK}" stroke="none" clip-path="url(#ch)"/>
+    <path d="M150 178 Q168 142 212 138" fill="none" stroke="#8FA6F5" stroke-width="12"/>
+    <rect x="110" y="112" width="380" height="276" rx="92" fill="none"/>
+    <rect x="150" y="164" width="300" height="180" rx="62" fill="${INK}"/></g>
+    <g id="face" fill="none" stroke="#FFF7DC" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"></g>
+    <g id="cap" stroke="${INK}" stroke-width="8" stroke-linejoin="round" display="none"><path d="M196 118 V70 Q300 100 404 70 V118 Q300 142 196 118 Z" fill="${INK}"/><path d="M300 6 L470 56 L300 106 L130 56 Z" fill="#17203D" stroke="#FFF7DC" stroke-width="5"/><path d="M300 56 L446 74 V130" fill="none" stroke="#E0243A" stroke-width="8"/><circle cx="446" cy="138" r="12" fill="#E0243A" stroke="none"/></g>
+  </g>
+  <g id="arms" stroke-linecap="round" stroke-linejoin="round" fill="none"></g></svg>`;
+  // arms: [left elbow, left hand, right elbow, right hand] x,y pairs; tilt = head angle
+  const P = {
+    idle:  { arm: [128, 540, 170, 632, 472, 540, 430, 632], tilt: 0, eye: 'open', mouth: 'smile' },
+    boast: { arm: [104, 520, 190, 590, 520, 500, 492, 392], tilt: -5, eye: 'cocky', mouth: 'smirk', point: 1 },
+    think: { arm: [128, 540, 170, 632, 486, 540, 392, 404], tilt: 6, eye: 'up', mouth: 'flat' },
+    ears:  { arm: [44, 420, 78, 262, 556, 420, 522, 262], tilt: 0, eye: 'shut', mouth: 'wave' },
+    happy: { arm: [96, 420, 52, 330, 504, 420, 548, 330], tilt: 4, eye: 'arch', mouth: 'grin' },
+    aha:   { arm: [104, 520, 190, 590, 540, 440, 532, 330], tilt: 6, eye: 'spin', mouth: 'smirk', point: 1 },
+    shy:   { arm: [140, 540, 266, 588, 460, 540, 334, 588], tilt: 9, eye: 'down', mouth: 'flat' }
+  };
+  let cur = P.idle.arm.slice(), tilt = 0, want = P.idle, name = 'idle', talk = 0, charge = 0, cap = false, t = 0, el = null;
+  const n1 = x => Math.round(x * 10) / 10;
+  function eyes(k, blink) {
+    const L = 226, R = 374, y = 236;
+    if (k === 'shut') return `<path d="M${L - 26} ${y - 20} L${L + 18} ${y} L${L - 26} ${y + 20}"/><path d="M${R + 26} ${y - 20} L${R - 18} ${y} L${R + 26} ${y + 20}"/>`;
+    if (k === 'arch') return `<path d="M${L - 28} ${y + 12} Q${L} ${y - 34} ${L + 28} ${y + 12}"/><path d="M${R - 28} ${y + 12} Q${R} ${y - 34} ${R + 28} ${y + 12}"/>`;
+    if (blink) return `<path d="M${L - 24} ${y} H${L + 24}"/><path d="M${R - 24} ${y} H${R + 24}"/>`;
+    const ball = (x, dx, dy, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFF7DC" stroke="none"/><circle cx="${n1(x + dx)}" cy="${n1(y + dy)}" r="${n1(r * .42)}" fill="${INK}" stroke="none"/>`;
+    if (k === 'up') return ball(L, 9, -12, 31) + ball(R, 9, -12, 31);
+    if (k === 'down') return ball(L, 0, 13, 28) + ball(R, 0, 13, 28) + `<path d="M${L - 30} ${y - 42} L${L + 20} ${y - 52}"/><path d="M${R + 30} ${y - 42} L${R - 20} ${y - 52}"/>`;
+    if (k === 'spin') { const a = t * 5; return ball(L, 12 * Math.cos(a), 12 * Math.sin(a), 33) + ball(R, -12 * Math.cos(a), 12 * Math.sin(a), 33); }
+    if (k === 'cocky') return ball(L, 8, 4, 31) + ball(R, 8, 4, 31) +
+      `<path d="M${L - 34} ${y - 34} H${L + 34} V${y - 10} H${L - 34} Z" fill="${INK}" stroke="none"/><path d="M${L - 32} ${y - 11} H${L + 32}"/><path d="M${R - 32} ${y - 44} Q${R} ${y - 66} ${R + 32} ${y - 46}"/>`;
+    return ball(L, 5, 0, 31) + ball(R, 5, 0, 31);
+  }
+  function mouth(k, m) {
+    if (m > .08) { const h = 8 + m * 34, w = 44 - m * 8; return `<path d="M${n1(300 - w)} 294 Q300 ${n1(294 - h * .3)} ${n1(300 + w)} 294 Q${n1(300 + w * .8)} ${n1(294 + h)} 300 ${n1(294 + h)} Q${n1(300 - w * .8)} ${n1(294 + h)} ${n1(300 - w)} 294 Z" fill="#E0243A" stroke-width="10"/>`; }
+    return { smile: '<path d="M262 296 Q300 324 338 296"/>', flat: '<path d="M272 304 H328"/>', smirk: '<path d="M264 304 Q316 320 344 284"/>',
+      wave: '<path d="M250 306 Q262 288 275 306 T300 306 T325 306 T350 306"/>', grin: '<path d="M252 288 H348 Q340 330 300 330 Q260 330 252 288 Z" fill="#E0243A" stroke-width="10"/>' }[k];
+  }
+  function arm(sx, sy, ex, ey, hx, hy, side, point) {
+    const d = `M${sx} ${sy} Q${n1(ex)} ${n1(ey)} ${n1(hx)} ${n1(hy)}`;
+    const f = point ? `<path d="M${n1(hx)} ${n1(hy - 14)} V${n1(hy - 58)}" stroke="${INK}" stroke-width="32"/><path d="M${n1(hx)} ${n1(hy - 14)} V${n1(hy - 58)}" stroke="#8FA6F5" stroke-width="16"/>` : '';
+    return `<path d="${d}" stroke="${INK}" stroke-width="50"/><path d="${d}" stroke="${BODY}" stroke-width="33"/>${f}<circle cx="${n1(hx)}" cy="${n1(hy)}" r="33" fill="#8FA6F5" stroke="${INK}" stroke-width="9"/><path d="M${n1(hx + side * 6)} ${n1(hy + 4)} q${side * 14} 2 ${side * 16} -12" stroke="${INK}" stroke-width="6"/>`;
+  }
+  function draw() {
+    if (!el) return;
+    const sh = name === 'ears' ? Math.sin(t * 42) * 3 : 0, bob = Math.sin(t * 2.2) * 3;
+    el.querySelector('#head').setAttribute('transform', `translate(${n1(sh)} ${n1(bob)}) rotate(${n1(tilt)} 300 390)`);
+    el.querySelector('#face').innerHTML = eyes(want.eye, (t % 4.1) < .13) + mouth(want.mouth, talk);
+    const c = cur, y = name === 'ears' ? bob : 0, w = want.point ? Math.sin(t * 7) * 6 * (talk > .05 ? 1 : 0) : 0;
+    el.querySelector('#arms').innerHTML = arm(200, 452, c[0], c[1], c[2] + sh, c[3] + y, 1, 0) + arm(400, 452, c[4], c[5], c[6] + sh + w, c[7] + y, -1, want.point);
+    el.querySelectorAll('.seg').forEach((s, i) => s.setAttribute('fill', i < charge ? '#0A8A4B' : '#D5DCEF'));
+    el.querySelector('#cap').setAttribute('display', cap ? 'inline' : 'none');
+  }
+  return {
+    svg, P,
+    mount(node) { node.innerHTML = svg; el = node.querySelector('svg'); draw(); },
+    pose(k) { name = k; want = P[k]; }, get name() { return name; },
+    talk(v) { talk = v; }, charge(v) { charge = v; }, cap(v) { cap = v; },
+    snap() { cur = want.arm.slice(); tilt = want.tilt; draw(); },
+    step(dt) { t += dt; const k = 1 - Math.exp(-dt * 12); cur = cur.map((v, i) => v + (want.arm[i] - v) * k); tilt += (want.tilt - tilt) * k; draw(); }
+  };
+})();
+</script>
+<script>/* Random student names for the teacher in class (his ask, Dec 30 2026). One module for the grammar engine, the parts engine and Fahman's pages.
+   Same store and same rules as the central exams page (central-names-v1 = {cls, names, used, away}), so names typed in one page of the platform show in all of them on this device.
+   Nothing shows on the questions until a class has names. Names never leave the device.
+   TJN.init({ hosts: () => [question elements on show], solved: el => bool, key: el => id (when elements are drawn again), busy: () => a dialog is open, pick(), look(on), waiting: () => bool, resume(), bar: true = a full strip from the start, tone(list) }); TJN.paint() after every change; TJN.open() */
+window.TJN = (() => {
+const KEY = 'central-names-v1', CLASSES = ['ثالث 5', 'ثالث 6', 'ثالث 7', 'ثالث 8', 'الدورة'], short = c => c.replace(/^ثالث (\d+)$/, '3/$1');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const I = { people: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>', play: '<path d="M6 4l14 8-14 8z"/>' }, ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+let N = { cls: CLASSES[0], names: {}, used: {}, away: {} }, up = null, O = null;
+const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+const take = o => { if (o && o.names && typeof o.names === 'object') N = { cls: typeof o.cls === 'string' ? o.cls : '', names: obj(o.names), used: obj(o.used), away: obj(o.away) }; };
+const read = () => { try { const s = localStorage.getItem(KEY); if (s) take(JSON.parse(s)); } catch (e) {} };   // read again before every change: another page may be open
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(N)); } catch (e) {} if (up) up.postMessage({ tjn: 'set', n: N }, '*'); };
+const cut = t => t.split(/[\n\r،,]+/).map(x => x.replace(/^\s*[\d٠-٩]+\s*[-.):ـ]\s*/, '').replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, 60).map(x => x.slice(0, 40));
+const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-'); };
+const list = c => Array.isArray(N.names[c]) ? N.names[c].filter(x => typeof x === 'string') : [];
+/* two students with the same name stay two: the second one gets a number */
+const roster = () => { const n = {}; return list(N.cls).map(x => { n[x] = (n[x] || 0) + 1; return n[x] > 1 ? `${x} (${n[x]})` : x; }); };
+const awayL = () => { const a = N.away[N.cls]; return a && a.day === today() && Array.isArray(a.l) ? a.l.filter(x => roster().includes(x)) : []; };
+const here = () => { const a = awayL(); return roster().filter(x => !a.includes(x)); };
+const used = () => Array.isArray(N.used[N.cls]) ? N.used[N.cls] : [];
+const left = () => { const u = used(); return here().filter(x => !u.includes(x)); };
+const nn = n => n === 1 ? 'اسم واحد' : n === 2 ? 'اسمان' : n % 100 >= 3 && n % 100 <= 10 ? n + ' أسماء' : n % 100 >= 11 ? n + ' اسمًا' : n + ' اسم';
+/* names already typed in Fahman's class games: read only, and only for a class that has none here */
+const games = () => { const out = {}; for (const k of ['fahman-central-t1-units', 'fahman-words-t1', 'fahman-central-t1']) try { const l = obj(obj(JSON.parse(localStorage.getItem(k))).names);
+  for (const c in l) if (c !== 'تجربة' && Array.isArray(l[c]) && !out[c] && !list(c).length) { const a = cut(l[c].filter(x => typeof x === 'string').join('\n')); if (a.length) out[c] = a; } } catch (e) {} return out; };
+
+/* ---------- on the question ---------- */
+const recs = new Map(); let last = null, roll = 0;
+const rec = h => { const k = O.key ? O.key(h) : h; if (!recs.has(k)) recs.set(k, { who: '', was: false }); return recs.get(k); };
+const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+function paint() {
+  if (!O) return; const on = roster().length > 0; document.body.classList.toggle('tjn-on', on);
+  for (const h of O.hosts()) {
+    const r = rec(h), done = !!O.solved(h); if (r.was && !done) r.who = ''; r.was = done;   // the exercise started again
+    let e = h.querySelector(':scope>.tjn'); const show = on && (r.who || !done), n = here().length, wait = !!(r.who && !done && r === last && O.waiting && O.waiting());
+    h.classList.toggle('tjn-q', show && !r.who && !O.bar); if (!show) { e?.remove(); continue; }
+    const sig = [r.who, done, wait, N.cls, left().length, n].join('|'); if (e && e.dataset.sig === sig) continue;
+    const had = e && e.contains(document.activeElement) ? document.activeElement.dataset.tj : '';
+    if (!e) { e = document.createElement('div'); h.prepend(e); }
+    e.className = 'tjn' + (r.who ? ' got' : O.bar ? ' ask' : ' pill') + (done ? ' done' : ''); e.dir = 'rtl'; e.lang = 'ar'; e.dataset.sig = sig;
+    const cls = `<button class="tjn-c" data-tj="open" title="أسماء الطلاب"><b>${esc(short(N.cls))}</b><small>${n ? `باقٍ ${left().length} من ${n}` : 'الكل غائب'}</small></button>`;
+    e.innerHTML = r.who ? `${done ? '' : cls}<p class="tjn-n" aria-live="polite"${r.who.length > 18 ? ' data-long' : ''}>${esc(r.who)}</p>${done ? '' : `<span class="tjn-b">${wait ? `<button class="hot" data-tj="resume">${ic('play')}كمّل الوقت</button>` : ''}<button class="${wait ? '' : 'hot'}" data-tj="pick">اختر غيره</button><button data-tj="gone">غائب</button></span>`}`
+      : O.bar ? `${cls}<p class="tjn-n">من يجاوب؟</p><span class="tjn-b"><button class="hot" data-tj="pick"${n ? '' : ' disabled'}>اختر طالبًا</button></span>` : `<button data-tj="pick" title="اختر طالبًا (R)"${n ? '' : ' disabled'}>${ic('people')}اختر طالبًا</button>`;
+    if (had) e.querySelector(`[data-tj=${had}]`)?.focus({ preventScroll: true });
+  }
+}
+function choose(h) {
+  if (roll) return; read(); const all = here(); if (!all.length) return paint(); const r = rec(h); let pool = left(); const u = used(), end = u[u.length - 1];
+  if (!pool.length) { N.used[N.cls] = []; pool = all.filter(x => x !== end || all.length < 2); }   // everyone had a turn: a new round, not with the same student
+  r.who = pool[Math.random() * pool.length | 0]; last = r; N.used[N.cls] = [...used(), r.who]; save(); O.tone?.([[0, 620, 0, .07, 'triangle', .12]]); O.pick?.(); paint();
+  const p = h.querySelector(':scope>.tjn .tjn-n'), over = Date.now() + 800, b = h.querySelector(':scope>.tjn [data-tj=resume]'); b?.focus({ preventScroll: true });
+  if (!p || all.length < 2 || calm()) return;
+  const who = r.who, name = () => all[Math.random() * all.length | 0]; p.removeAttribute('aria-live'); p.classList.add('spin'); p.textContent = name();
+  roll = setInterval(() => { const stop = Date.now() >= over || !p.isConnected; p.textContent = stop ? who : name(); if (stop) { clearInterval(roll); roll = 0; p.classList.remove('spin'); p.setAttribute('aria-live', 'polite'); } }, 70);
+}
+/* absent: no turn is counted, not called again today, and another one is picked */
+function gone(h) { if (roll) return; const r = rec(h); if (!r.who) return; read(); N.away[N.cls] = { day: today(), l: [...awayL(), r.who] }; N.used[N.cls] = used().filter(x => x !== r.who); r.who = ''; save(); here().length ? choose(h) : paint(); }
+/* key R: the question that has a name now, else the first one on the screen that is not answered yet */
+function byKey() {
+  const l = O.hosts().filter(h => !O.solved(h)); if (!l.length || !here().length) return; const top = h => h.getBoundingClientRect().top;
+  const h = l.find(h => last && rec(h) === last && last.who) || l.find(h => top(h) > 60 && top(h) < innerHeight * .75) || l[0];
+  choose(h); const b = h.getBoundingClientRect(); if (b.top < 90 || b.bottom > innerHeight - 10) h.scrollIntoView({ block: b.height > innerHeight - 200 ? 'start' : 'center', behavior: calm() ? 'auto' : 'smooth' });
+}
+
+/* ---------- the list of names ---------- */
+let D = null, back = null;
+function draw() {
+  const cls = [...new Set([...CLASSES, ...Object.keys(N.names)])], a = awayL(), f = games(), fk = Object.keys(f);
+  D.innerHTML = `<div class="tjn-s"><h3>أسماء الطلاب</h3><p class="d">للمعلم داخل الفصل: مع كل سؤال زر يختار طالبًا عشوائيًا، ولا يتكرر اسم حتى يأخذ الجميع دورهم.</p>
+  <div class="chips">${cls.map(c => `<button data-cls="${esc(c)}" aria-pressed="${c === N.cls}"><bdi>${esc(short(c))}</bdi>${list(c).length ? `<small>${nn(list(c).length)}</small>` : ''}</button>`).join('')}<button data-cls="" aria-pressed="${!N.cls}">بدون أسماء</button></div>
+  ${fk.length ? `<div class="imp"><p>وجدت أسماء محفوظة في لعبة فهمان: ${fk.map(c => `<bdi>${esc(short(c))}</bdi> (${f[c].length})`).join('، ')}.</p><button data-tj="import">انقلها هنا</button></div>` : ''}
+  ${N.cls ? `<label for="tjnT"><b>أسماء <bdi>${esc(short(N.cls))}</bdi></b><span class="d">اسم في كل سطر. تُحفظ في هذا الجهاز فقط.</span></label><textarea id="tjnT" dir="rtl" spellcheck="false" autocomplete="off" rows="7" placeholder="اسم الطالب الأول&#10;اسم الطالب الثاني">${esc(list(N.cls).join('\n'))}</textarea><p class="d" id="tjnC"></p>
+  ${a.length ? `<b class="t">الغائبون اليوم</b><p class="d">اضغط على الاسم إذا حضر.</p><div class="chips">${a.map(x => `<button data-came="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}` : '<p class="d off">لن يظهر اختيار الأسماء مع الأسئلة. الأسماء المكتوبة باقية كما هي.</p>'}
+  <div class="tjn-e"><button class="hot" data-tj="close">تم</button>${N.cls ? '<button data-tj="turns">ابدأ الدور من جديد</button>' : ''}</div></div>`; count();
+}
+function count() { const c = D.querySelector('#tjnC'); if (!c) return; const n = roster().length, w = left().length; c.textContent = !n ? 'لا توجد أسماء بعد.' : `${nn(n)}. ${w === n ? 'لم يبدأ الدور بعد.' : `باقٍ في هذا الدور: ${w}.`}`; D.querySelector('[data-tj=turns]').hidden = !n || !used().length; }
+const drop = () => { recs.forEach(r => r.who = ''); last = null; };
+function open() { read(); if (!D) { D = document.createElement('div'); D.className = 'tjn-d'; D.setAttribute('role', 'dialog'); D.setAttribute('aria-modal', 'true'); D.setAttribute('aria-label', 'أسماء الطلاب'); D.tabIndex = -1; document.body.append(D);
+    D.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') close(); }); D.addEventListener('input', typed); D.addEventListener('change', e => { if (e.target.id === 'tjnT') e.target.value = list(N.cls).join('\n'); }); D.addEventListener('click', e => { if (e.target === D) close(); }); }
+  back = document.activeElement; draw(); D.classList.add('show'); O.look?.(true); D.focus({ preventScroll: true }); }
+function close() { if (D.contains(document.activeElement)) document.activeElement.blur(); D.classList.remove('show'); O.look?.(false); paint(); back?.isConnected && back.focus?.({ preventScroll: true }); }
+function typed(e) { if (e.target.id !== 'tjnT') return; const v = e.target.value; read(); const c = D.querySelector('[data-cls][aria-pressed=true]').dataset.cls; N.cls = c; const a = cut(v); if (a.length) N.names[c] = a; else delete N.names[c]; const r = roster(); if (N.used[c]) N.used[c] = used().filter(x => r.includes(x)); recs.forEach(x => { if (!r.includes(x.who)) x.who = ''; }); save(); count();
+  D.querySelector('[data-cls][aria-pressed=true]').innerHTML = `<bdi>${esc(short(c))}</bdi>` + (a.length ? `<small>${nn(a.length)}</small>` : ''); }
+const ACT = { open, close, pick: b => choose(b.closest('.tjn').parentNode), gone: b => gone(b.closest('.tjn').parentNode), resume: () => { O.resume?.(); paint(); }, turns: () => { read(); N.used[N.cls] = []; drop(); save(); draw(); }, import: () => { read(); const f = games(); Object.assign(N.names, f); if (!list(N.cls).length) N.cls = Object.keys(f)[0] || N.cls; save(); draw(); } };
+document.addEventListener('click', e => { const b = e.target.closest?.('.tjn button,.tjn-d button'); if (!b || b.disabled) return; e.stopPropagation(); const d = b.dataset;
+  if (d.cls !== undefined) { read(); N.cls = d.cls; drop(); save(); draw(); } else if (d.came) { read(); N.away[N.cls] = { day: today(), l: awayL().filter(x => x !== d.came) }; save(); draw(); } else ACT[d.tj]?.(b); if (D?.classList.contains('show') && !D.contains(document.activeElement)) (d.cls === undefined ? D : D.querySelector('[data-cls][aria-pressed=true]')).focus({ preventScroll: true }); }, true);
+/* while the list is open the keys belong to it, not to the lesson behind it */
+document.addEventListener('keydown', e => { if (!D?.classList.contains('show') || D.contains(e.target)) return; e.stopPropagation(); if (e.key === 'Escape') close(); }, true);
+document.addEventListener('keydown', e => { if (!O || e.code !== 'KeyR' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,textarea,select') || D?.classList.contains('show') || O.busy?.()) return; byKey(); });
+addEventListener('storage', e => { if (e.key === KEY) { read(); paint(); } });
+/* a private copy has no store to share, so the lesson and its own Fahman pass the list to each other; on the platform the store does it */
+addEventListener('message', e => { const m = e.data; if (!O || !m || typeof m !== 'object' || !m.tjn) return;
+  if (O.bar) { if (m.tjn === 'names' && e.source === parent && parent !== window) { up = parent; take(m.n); paint(); } }
+  else if ([...document.querySelectorAll('iframe')].some(f => f.contentWindow === e.source)) { if (m.tjn === 'get') e.source.postMessage({ tjn: 'names', n: N }, '*'); else if (m.tjn === 'set') { take(m.n); try { localStorage.setItem(KEY, JSON.stringify(N)); } catch (x) {} paint(); } } });
+const init = o => { O = o; read(); let ok = false; try { localStorage.getItem(KEY); ok = true; } catch (e) {} if (o.bar && !ok && parent !== window) parent.postMessage({ tjn: 'get' }, '*'); paint(); };
+return { init, paint, open };
+})();
+// فهمان for one student on a phone, opened from a grammar lesson: only the rules of that lesson part.
+// Two ways, both on the first screen: the questions at once (st.ask), or his wrong sentences first, put right with word tiles, then the questions (st.run). Nothing here touches the class game or its saved places.
+const $ = q => document.querySelector(q);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const ar = s => esc(s).replace(/【([^】]*)】/g, '<bdi dir="ltr" lang="en">$1</bdi>');
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const count = (n, one, two, few, lots) => n === 1 ? one : n === 2 ? two : n > 10 ? `${n} ${lots}` : `${n} ${few}`;
+const questions = n => count(n, 'سؤال واحد', 'سؤالين', 'أسئلة', 'سؤال'), slips = n => count(n, 'غلطة وحدة', 'غلطتين', 'غلطات', 'غلطة');
+const ICON = {
+  snd: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18 H16 L27 9 V39 L16 30 H8 Z M34 17 a10 10 0 0 1 0 14"/></svg>',
+  mute: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18 H16 L27 9 V39 L16 30 H8 Z M34 18 L44 30 M44 18 L34 30"/></svg>',
+  list: '<svg width="44" height="44" fill="none" stroke="#17203D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6 H38 V42 H10 Z M16 16 L19 19 L24 13 M29 16 H33 M16 28 L19 31 L24 25 M29 28 H33"/></svg>',
+  bot: '<svg width="44" height="44" fill="none" stroke="#17203D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16 H38 V38 H10 Z M24 16 V8 M18 25 V27 M30 25 V27 M19 33 H29 M5 24 V30 M43 24 V30"/></svg>',
+  go: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 10 L34 24 L18 38"/></svg>'
+};
+
+/* ---------- which rules, what is saved ---------- */
+const KEY = 'fahman-solo', PER = 12;
+const rid = (() => { let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {} return Object.prototype.hasOwnProperty.call(RULES, h) ? h : ''; })();
+const R = RULES[rid];
+let all = {}; try { all = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const st = all[rid] = Object.assign({ run: null, ask: null, seen: [], miss: [], best: null }, all[rid]);
+const save = () => { if (!R) return; try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {} };
+const FIX = R ? R.n.flatMap(n => ['a', 'b'].map(t => n + t)).filter(k => !(R.skip || []).includes(k)) : []; // a = his first mistake, b = the one he makes after he "understood"
+const Q = {}; // questions by number, the same numbers as in the class game: rule*2, rule*2+1, rule*100+j
+if (R) for (const n of R.n) { const m = CONTENT[n]; Q[n * 2] = { ...m.test, n }; Q[n * 2 + 1] = { ...m.quiz, n }; m.more.forEach((x, j) => { Q[n * 100 + j] = { ...x, n }; }); }
+const POOL = Object.keys(Q).map(Number);
+st.seen = st.seen.filter(k => Q[k]); st.miss = st.miss.filter(k => Q[k]);
+const whole = r => r && Array.isArray(r.q) && r.q.length && r.q.every(k => Q[k]) && ['fix', 'quiz'].includes(r.v) && r.i >= 0 && r.i < (r.v === 'fix' ? FIX.length : r.q.length);
+if (!whole(st.run)) st.run = null; if (!(whole(st.ask) && st.ask.v === 'quiz')) st.ask = null;
+if (st.run && st.run.v === 'quiz' && !st.run.full && !st.ask) { st.ask = { ...st.run, m: 'ask' }; st.run = null; } // a place saved before there were two
+
+/* ---------- sentence -> tiles ---------- */
+const bare = s => s.replace(/[*.,!?]/g, '').trim(), norm = s => bare(s).toLowerCase().split(/\s+/).join(' ');
+function puzzle(k) {
+  const p = CONTENT[parseInt(k)][k.slice(-1)], parts = p.right.split(/(?<=[.?!])\s+/), i = parts.findIndex(x => x.includes('*')); // only the sentence with the correction is built
+  const words = bare(parts[i]).split(/\s+/);
+  return { p, before: parts.slice(0, i).join(' '), after: parts.slice(i + 1).join(' '), end: parts[i].slice(-1), words, bag: [...words, ...EXTRA[k].split(' ')], ok: [words.join(' '), ...(ALSO[k] || [])].map(norm) };
+}
+
+/* ---------- state ---------- */
+let S = { v: R ? 'home' : 'none' }, muted = !!all.mute, now = 0, lastGo = -1;
+const keep = () => { if (S.v === 'fix' || S.v === 'quiz') st[S.m === 'ask' ? 'ask' : 'run'] = S; save(); };
+function deal() { // questions not seen yet come first, evenly from each rule of the page
+  let free = POOL.filter(k => !st.seen.includes(k)); if (!free.length) { st.seen = []; free = POOL; }
+  const by = R.n.map(n => shuffle(free.filter(k => Q[k].n === n))), out = [];
+  for (let i = 0; out.length < Math.min(PER, free.length); i++) { const k = by[i % by.length].pop(); if (k != null) out.push(k); }
+  return out;
+}
+const tilesOf = k => shuffle(puzzle(k).bag.map((w, i) => i));
+function startFix() { go({ v: 'fix', i: 0, got: [], tiles: tilesOf(FIX[0]), put: [], bad: 0, q: deal(), a: [] }); }
+function startQuiz(q, m) { go({ v: 'quiz', m, i: 0, got: [], q: q || deal(), a: [], pick: null }); }
+
+/* ---------- sound ---------- */
+const player = new Audio(); let clip = null, queue = [], turn = 0;
+function hush() { queue = []; clip = null; turn++; try { player.pause(); } catch (e) {} Bot.talk(0); }
+function say(...k) { hush(); queue = k; nextClip(); }
+function nextClip() {
+  clip = null; Bot.talk(0); while (queue.length && !CLIPS[queue[0]]) queue.shift();
+  const k = queue.shift(), me = ++turn; if (!k || muted) return;
+  clip = CLIPS[k]; player.src = `audio/${k}.mp3`; const end = () => { if (turn === me) nextClip(); };
+  player.onended = player.onerror = end; const p = player.play(); if (p && p.catch) p.catch(end);
+}
+const warm = k => { try { if (!muted && CLIPS[k]) fetch(`audio/${k}.mp3`).catch(() => {}); } catch (e) {} }; // the next line is ready when it is needed
+const LINES = (k, a, b) => Array.from({ length: b - a + 1 }, (_, i) => k + (a + i));
+const CHEER = LINES('l', 1, 60).filter(k => CLIPS[k]), CLAP = CHEER.filter(k => !['l3', 'l4', 'l52'].includes(k)), SORRY = ['miss', ...LINES('miss', 2, 10)].filter(k => CLIPS[k]);
+const said = []; const fresh = L => { let f = L.filter(k => !said.includes(k)); if (!f.length) { said.length = 0; f = L; } const k = pick(f); said.push(k); return k; };
+
+/* ---------- screens ---------- */
+const marked = p => esc(p.mark || p.wrong).replace(/\[\](\S+)/g, '<span class="gap"><svg viewBox="0 0 60 38" aria-hidden="true"><path d="M0 24 H17 L30 2 L43 24 H60 V38 H0 Z" fill="#3157E0"/></svg>$1</span>').replace(/\[([^\]]+)\]/g, '<u>$1</u>');
+const fixed = s => esc(s).replace(/\*([^*]+)\*/g, '<b>$1</b>');
+const btn = (a, t, c = '', x = '') => `<button type="button" class="${c}" data-a="${a}" ${x}>${t}</button>`;
+const KIND = { c: 'اختر الصحيح', x: 'صحّح اللي تحته خط', d: 'أكمل الحوار', o: 'رتّب الجملة', s: 'رتّب الخطوات', q: 'حوّلها إلى سؤال', a: 'اسأل عن اللي تحته خط', n: 'حوّلها إلى نفي', v: 'حوّلها إلى مبني للمجهول', j: 'اربط الجملتين', w: 'حط الكلمة في مكانها', k: 'أي جملة صحيحة؟', m: 'أي جملة تناسب المعنى؟', g: 'حوّلها إلى سؤال مؤدب' };
+const asked = (x, open) => { // the question, with the answer in its place when open
+  const two = x.q.split('___').length > 2, parts = two ? x.o[x.ok].split(' / ') : [x.o[x.ok]], good = i => `<b>${esc(parts[i])}</b>`, kd = x.k || 'c'; let n = 0;
+  return x.q.split(kd === 's' ? /\s+(?=[23]\. )/ : / (?=B: )/).map(l => esc(l).replace(/\[([^\]]+)\]/, (_, u) => kd === 'x' && open ? good(0) : `<u class="${kd === 'x' ? '' : 'ab'}">${u}</u>`).replace(/___/g, () => open ? good(n++) : '<span class="blank">_____</span>')).join('<br>');
+};
+const inside = x => x.q.includes('___') || (x.k || 'c') === 'x'; // the answer fits into the question itself
+const bubble = (html, tone = '') => `<div class="say ${tone}">${html}</div>`;
+const talk = k => bubble(`<p class="line">${ar(CLIPS[k].t)}</p>`);
+const card = (a, icon, t, s, again, c = '') => `<div class="pickrow">${btn(a, `${icon}<span><b>${t}</b><small>${s}</small></span>`, 'pickone' + c)}${again ? btn(again, 'من جديد', 'anew') : ''}</div>`;
+const V = {
+  none: () => ({ b: bubble('<p class="line">افتحني من درس قواعد، وأنا أغلط لك في قاعدته!</p>'), w: '', f: '' }),
+  home() {
+    const r = st.run, q = st.ask, n = Math.min(PER, POOL.filter(k => !st.seen.includes(k)).length || POOL.length), best = st.best;
+    return { b: bubble(`<p class="line">أنا فهمان! وهذي القاعدة أعرفها زين، ما أغلط فيها أبد!</p>`),
+      w: `<h1>${ar(R.t)}</h1>
+        ${card(q ? 'resumeAsk' : 'quiz', ICON.list, q ? 'كمّل الأسئلة' : 'الأسئلة على طول', q ? `السؤال ${q.i + 1} من ${q.q.length}` : `${questions(n)}، بدون تصحيح لفهمان`, q && 'quiz', ' hot')}
+        ${card(r ? 'resume' : 'fix', ICON.bot, r ? 'كمّل مع فهمان' : 'صحّح لفهمان أول', r ? r.v === 'fix' ? `الغلطة ${r.i + 1} من ${FIX.length}` : `السؤال ${r.i + 1} من ${r.q.length}` : `${slips(FIX.length)}، وبعدها ${questions(n)}`, r && 'fix')}
+        ${best ? `<p class="best">أحسن نتيجة لك: <b>${best[0]} من ${best[1]}</b></p>` : ''}`,
+      f: '' };
+  },
+  fix() {
+    const k = FIX[S.i], z = puzzle(k), p = z.p, b = k.endsWith('b'), over = S.over != null;
+    const eng = `<p class="eng" dir="ltr" lang="en">${marked(p)}</p>`, line = `<p class="line">${ar(p.line)}</p>`;
+    const say1 = over ? talk(S.cheer) : bubble(`${b ? line + eng : eng + line}<div class="low"><p class="mean">يقصد: ${ar(p.mean)}</p>${CLIPS['r' + parseInt(k) + (b ? 'm' : 'a')] ? btn('again', ICON.snd, 'snd', 'aria-label="اسمعه مرة ثانية"') : ''}</div>`);
+    const tile = (i, a) => btn(a, esc(z.bag[i]), 'tile', `data-v="${i}" lang="en"`), side = t => t ? `<span class="held" lang="en">${esc(t)}</span>` : '';
+    return { b: say1, w: over ? `<div class="card ${S.over ? 'good' : 'bad'}"><h2>${S.over ? 'صح عليك!' : 'الجواب:'}</h2><p class="eng" dir="ltr" lang="en">${fixed(p.right)}</p><p class="why">${ar(p.why)}</p></div>`
+      : `<h2>اكتبها صحيحة، كلمة كلمة</h2><div class="built${S.no ? ' no' : ''}" dir="ltr" aria-label="جملتك">${side(z.before)}${S.put.map(i => tile(i, 'out')).join('')}${S.put.length ? '' : '<span class="blank wide"></span>'}${side(z.after)}</div>
+        <div class="tiles" dir="ltr">${S.tiles.map(i => S.put.includes(i) ? `<span class="tile gone" aria-hidden="true">${esc(z.bag[i])}</span>` : tile(i, 'in')).join('')}</div>
+        <p class="hint" role="status">${S.no === 'order' ? 'الكلمات صح، بس عدّل ترتيبها.' : S.no === 'short' ? 'الجملة ناقصة، كمّلها.' : S.no ? `مو كذا. تلميح: ${ar(p.why)}` : ''}</p>`,
+      f: over ? btn('next', S.i + 1 < FIX.length ? (FIX[S.i + 1].endsWith('b') ? 'شوف وش فهم' : 'الغلطة اللي بعدها') : `الأسئلة`, 'btn main') : btn('check', 'تأكد', 'btn main', S.put.length ? '' : 'disabled') + btn('clear', 'امسح', 'btn', S.put.length ? '' : 'disabled') };
+  },
+  quiz() {
+    const x = Q[S.q[S.i]], done = S.pick != null, ok = S.pick === x.ok, long = Math.max(...x.o.map(o => o.length)) > 15;
+    return { b: done ? talk(S.cheer) : bubble('<p class="line">جاوب أنت هالمرة، وأنا أتفرّج!</p>'),
+      w: `<h2>${KIND[x.k || 'c']}</h2><p class="eng q" dir="ltr" lang="en">${asked(x, done)}</p><div class="opts${long ? ' long' : ''}" dir="ltr">${x.o.map((o, i) => btn('opt', `<em>${'ABCD'[i]}</em><span>${esc(o)}</span>`, `opt${done ? i === x.ok ? ' ok' : i === S.pick ? ' no' : ' off' : ''}`, `data-v="${i}" lang="en"${done ? ' disabled' : ''}`)).join('')}</div>
+        <p class="why" role="status">${done ? `<b>${ok ? 'صح!' : 'لا.'}</b> ${ar(x.why)}` : ''}</p>`,
+      f: done ? btn('next', S.i + 1 < S.q.length ? 'السؤال اللي بعده' : 'النتيجة', 'btn main') : '' };
+  },
+  end() {
+    const n = S.q.length, r = S.a.filter(Boolean).length, wrong = S.q.filter((k, i) => !S.a[i]), left = POOL.some(k => !st.seen.includes(k)), f = S.got.filter(Boolean).length;
+    return { b: talk(S.cheer), w: `<h1 class="score"><b>${r}</b> من ${n}</h1>${S.got.length ? `<p class="lead">وصحّحت لفهمان ${f === S.got.length ? 'كل غلطاته' : `${f} من ${slips(S.got.length)}`}.</p>` : ''}
+        ${wrong.length ? `<h2>راجع هذي:</h2><ul class="wrong">${wrong.map(k => { const x = Q[k]; return `<li><p dir="ltr" lang="en">${asked(x, true)}${inside(x) ? '' : `<br><b>${esc(x.o[x.ok])}</b>`}</p><p>${ar(x.why)}</p></li>`; }).join('')}</ul>` : '<p class="lead">ولا غلطة! القاعدة صارت عندك.</p>'}`,
+      f: (wrong.length ? btn('redo', 'أعد الغلط بس', 'btn main') + (left ? btn('quiz', 'أسئلة ثانية', 'btn') : btn(S.m ? 'quiz' : 'fix', 'من جديد', 'btn')) : left ? btn('quiz', 'أسئلة ثانية', 'btn main') + btn('close', 'ارجع للدرس', 'btn') : btn('close', 'ارجع للدرس', 'btn main') + btn(S.m ? 'quiz' : 'fix', 'من جديد', 'btn')) };
+  }
+};
+function progress() {
+  if (S.v !== 'fix' && S.v !== 'quiz') return S.v === 'end' ? 1 : 0;
+  const n = (S.got && S.full ? FIX.length : 0) + S.q.length, d = S.v === 'fix' ? S.i + (S.over != null ? 1 : 0) : (S.full ? FIX.length : 0) + S.i + (S.pick != null ? 1 : 0);
+  return d / (S.v === 'fix' ? FIX.length + S.q.length : n);
+}
+function draw(focus) {
+  const o = V[S.v](), where = S.v === 'fix' ? `الغلطة ${S.i + 1} من ${FIX.length}` : S.v === 'quiz' ? `السؤال ${S.i + 1} من ${S.q.length}` : '';
+  $('#top').innerHTML = `${btn('close', `${ICON.go}<span>الدرس</span>`, 'pill', 'aria-label="ارجع للدرس"')}<p>${where}</p>${btn('mute', muted ? ICON.mute : ICON.snd, 'pill ic', `aria-label="صوت فهمان" aria-pressed="${!muted}"`)}<i class="prog"><i style="width:${(progress() * 100).toFixed(1)}%"></i></i>`;
+  $('#bubble').innerHTML = o.b; $('#work').innerHTML = o.w; $('#bar').innerHTML = o.f; $('#bar').hidden = !o.f; document.body.dataset.v = S.v;
+  const r = S.v === 'end' ? S.a.filter(Boolean).length / S.q.length : 0;
+  Bot.charge(Math.round(progress() * 5)); Bot.cap(r >= .8);
+  Bot.pose(S.v === 'fix' ? S.over == null ? (FIX[S.i].endsWith('b') ? 'aha' : 'boast') : S.over ? 'happy' : 'shy' : S.v === 'quiz' ? S.pick == null ? 'think' : S.pick === Q[S.q[S.i]].ok ? 'happy' : 'shy' : S.v === 'end' ? (r >= .5 ? 'happy' : 'shy') : 'boast');
+  TJN.paint(); if (focus) { const e = $(focus); if (e) e.focus({ preventScroll: true }); }
+}
+function go(n) { S = n; lastGo = now; if (S.v === 'fix') S.full = 1; draw(); try { scrollTo(0, 0); } catch (e) {} keep(); voice(); }
+function voice() {
+  if (S.v === 'fix' && S.over == null) { const k = FIX[S.i], n = parseInt(k); say('r' + n + (k.endsWith('b') ? 'm' : 'a')); warm('r' + n + (k.endsWith('b') ? 'y' : 'x')); }
+  else if (S.v === 'fix') { const k = FIX[S.i]; say('r' + parseInt(k) + (k.endsWith('b') ? 'y' : 'x'), S.cheer); if (FIX[S.i + 1]) warm('r' + parseInt(FIX[S.i + 1]) + (FIX[S.i + 1].endsWith('b') ? 'm' : 'a')); }
+  else if (S.v === 'quiz' && S.pick != null || S.v === 'end') say(S.cheer);
+  else hush();
+}
+const settled = () => now - lastGo > .3;
+const ACT = {
+  close() { hush(); keep(); if (parent !== window) parent.postMessage('fahman:close', '*'); else location.href = R ? '../' + encodeURIComponent(R.l) + '/' : '../'; },
+  mute() { muted = !muted; all.mute = muted ? 1 : 0; save(); if (muted) hush(); draw('[data-a=mute]'); },
+  again() { voice(); },
+  resume() { const r = JSON.parse(JSON.stringify(st.run)); if (r.v === 'fix' && !FIX[r.i]) return startFix(); go(r); },
+  resumeAsk() { go(JSON.parse(JSON.stringify(st.ask))); },
+  fix: startFix, quiz() { if (S.v === 'end' && st.ask) ACT.resumeAsk(); else startQuiz(null, 'ask'); }, redo: () => startQuiz(shuffle(S.q.filter((k, i) => !S.a[i])), S.m),
+  in(v) { if (S.v !== 'fix' || S.over != null || S.put.includes(+v)) return; S.put.push(+v); S.no = 0; keep(); draw('[data-a=in]'); },
+  out(v) { if (S.v !== 'fix' || S.over != null) return; S.put = S.put.filter(i => i !== +v); S.no = 0; keep(); draw(`[data-a=in][data-v="${v}"]`); },
+  clear() { S.put = []; S.no = 0; keep(); draw('[data-a=in]'); },
+  check() {
+    if (S.v !== 'fix' || S.over != null || !S.put.length || !settled()) return;
+    const z = puzzle(FIX[S.i]), mine = S.put.map(i => z.bag[i]), text = norm(mine.join(' ')), sort = a => norm(a.join(' ')).split(' ').sort().join(' ');
+    if (z.ok.includes(text)) return end(1);
+    const kind = sort(mine) === sort(z.words) ? 'order' : mine.every((w, i) => norm(w) === norm(z.words[i])) ? 'short' : 'wrong';
+    if (kind === 'wrong' || S.no2) S.bad++; else S.no2 = 1; // a slip in order or a missing word gets one free go
+    if (S.bad > 1) return end(0);
+    S.no = kind; keep(); draw('[data-a=check]'); Bot.pose('think');
+    const w = $('.hint'); if (w && w.getBoundingClientRect().bottom > innerHeight - 80) w.scrollIntoView({ block: 'center' });
+  },
+  opt(v) {
+    if (S.v !== 'quiz' || S.pick != null || !settled()) return;
+    const k = S.q[S.i], ok = +v === Q[k].ok; S.a[S.i] = ok ? 1 : 0;
+    if (!st.seen.includes(k)) st.seen.push(k); st.miss = st.miss.filter(x => x !== k); if (!ok) st.miss.push(k);
+    go({ ...S, pick: +v, cheer: ok ? fresh(CLAP) : fresh(SORRY) }); const b = $('[data-a=next]'); if (b) b.focus({ preventScroll: true });
+    const w = $('.why'); if (w && w.getBoundingClientRect().bottom > innerHeight - 90) w.scrollIntoView({ block: 'center' }); // the reason is never under the button
+  },
+  next() {
+    if (!settled()) return;
+    if (S.v === 'fix' && S.over != null) {
+      const i = S.i + 1, base = { got: S.got, q: S.q, a: S.a };
+      return go(i < FIX.length ? { v: 'fix', i, ...base, tiles: tilesOf(FIX[i]), put: [], bad: 0 } : { v: 'quiz', i: 0, ...base, pick: null, full: 1 });
+    }
+    if (S.v !== 'quiz' || S.pick == null) return;
+    if (S.i + 1 < S.q.length) return go({ ...S, i: S.i + 1, pick: null });
+    const r = S.a.filter(Boolean).length, n = S.q.length; st[S.m === 'ask' ? 'ask' : 'run'] = null;
+    if (n >= Math.min(8, POOL.length) && (!st.best || r / n > st.best[0] / st.best[1])) st.best = [r, n]; // going over missed questions is no new best
+    go({ ...S, v: 'end', cheer: r === n ? 'l28' : r / n >= .5 ? 'mid' : 'low' });
+  }
+};
+function end(ok) { const got = S.got.slice(); got[S.i] = ok; go({ ...S, got, over: ok, no: 0, cheer: ok ? fresh(CHEER) : fresh(SORRY) }); const b = $('[data-a=next]'); if (b) b.focus({ preventScroll: true }); }
+
+/* ---------- input, loop ---------- */
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) ACT[b.dataset.a](b.dataset.v); });
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (e.key === 'Escape') return ACT.close();
+  const i = '1234'.indexOf(e.key), c = 'abcd'.indexOf(e.key.toLowerCase()), n = i >= 0 ? i : c;
+  if (S.v === 'quiz' && S.pick == null && n >= 0 && n < Q[S.q[S.i]].o.length) { e.preventDefault(); ACT.opt(n); }
+  else if (S.v === 'fix' && S.over == null && e.key === 'Backspace' && S.put.length) { e.preventDefault(); S.put.pop(); S.no = 0; keep(); draw('[data-a=in]'); }
+  else if (e.key === 'Enter' && !(document.activeElement && document.activeElement.closest('button,a'))) { const b = $('#bar .main'); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+});
+addEventListener('pagehide', () => { keep(); hush(); });
+function tick(dt) { now += dt; if (clip) Bot.talk(+(clip.e[Math.floor((player.currentTime || 0) * 25)] || 0) / 9); Bot.step(dt); }
+Bot.mount($('#bot-hold')); draw();
+TJN.init({ bar: true, hosts: () => S.v === 'fix' || S.v === 'quiz' ? [$('#work')] : [], solved: () => S.v === 'fix' ? S.over != null : S.pick != null, key: () => [S.v, S.m || '', S.i, S.v === 'fix' ? FIX[S.i] : S.q[S.i]].join('/') }); Bot.snap();
+{
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches; let last = performance.now();
+  const frame = t => { const d = Math.min(.1, Math.max(0, (t - last) / 1000)); last = t; tick(d); if (calm) Bot.snap(); requestAnimationFrame(frame); }; requestAnimationFrame(frame);
+}
+if (R && !st.run) warm('r' + R.n[0] + 'a');
+</script>
+</body></html>

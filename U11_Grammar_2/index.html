@@ -807,8 +807,9 @@ function clear(q) { delete q.dataset.s; delete q.dataset.shown; q.dataset.tries 
 function reveal(btn) { const p = btn.closest('.page'), left = $$('.q', p).filter(q => q.dataset.s !== 'ok' && !q.dataset.shown && q.offsetParent), q = left[0]; if (!q) return;
   q.dataset.shown = 1; if (q.dataset.k === 'mcq') $$('.opt[data-ok]', q).forEach(o => o.classList.add('ok'));
   else { const s = q.dataset.sayShow; box(q, 'show', `<p class="en" dir="ltr">${ic('eye')}<span class="row2"><span>${q.dataset.show}</span>${s ? `<button class="say" data-say="${esc(s)}" aria-label="Listen">${ic('volume-2')}</button>` : ''}</span></p>`); }
-  if (left.length < 2) btn.innerHTML = ic('check') + 'All revealed', btn.disabled = true; q.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); after(); }
-function reset(btn) { const p = btn.closest('.page'); $$('.q', p).forEach(clear); const r = $('[data-do=reveal]', p); r.disabled = false; r.innerHTML = ic('eye') + 'Reveal next answer'; if (p.dataset.ex === 'quiz') fight.restart(); after(); }
+  if (left.length < 2) eye(btn, false); q.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); after(); if (p.dataset.ex === 'quiz') fight.step(); }
+function eye(r, more) { r.disabled = !more; r.innerHTML = more ? ic('eye') + 'Reveal next answer' : ic('check') + 'All revealed'; }
+function reset(btn) { const p = btn.closest('.page'); $$('.q', p).forEach(clear); eye($('[data-do=reveal]', p), true); if (p.dataset.ex === 'quiz') fight.restart(); after(); }
 
 /* ---------- easy level ---------- */
 const mask = a => { let f = 0; return a.replace(/[A-Za-z]/g, c => f++ ? '_' : c); };
@@ -828,7 +829,9 @@ const fight = {
     const t = $('#clock'); t.innerHTML = this.practice ? 'Practice Mode' : (this.wait ? ic('pause') : '') + this.time + 's'; t.classList.toggle('txt', this.practice); t.classList.toggle('wait', this.wait); t.classList.toggle('hurry', !this.practice && !this.wait && this.time <= 10); },
   /* choosing a student never costs time: the clock stops until the teacher goes on, or the student answers */
   hold(on) { if (this.practice || !this.on || this.wait === on) return; this.wait = on; this.bars(); TJN.paint(); },
-  view() { const g = this.groups(); let p = g.findIndex(x => x.some(q => q.dataset.s !== 'ok')); this.phase = p < 0 ? g.length - 1 : p; st.bossPhaseIdx = p < 0 ? L.phases.length : p;
+  aim() { const g = this.groups(), un = q => q.dataset.s !== 'ok', p = g.findIndex(x => x.some(q => un(q) && !q.dataset.shown)); return p >= 0 ? p : g[this.phase].some(un) ? this.phase : g.findIndex(x => x.some(un)); },
+  view() { const g = this.groups(), p = this.aim(); this.phase = p < 0 ? g.length - 1 : p; st.bossPhaseIdx = p < 0 ? L.phases.length : g.findIndex(x => x.some(q => q.dataset.s !== 'ok'));   // a revealed answer opens the next phase but is not the student's own
+    eye($('#boss [data-do=reveal]'), p < 0 || g[p].some(q => q.dataset.s !== 'ok' && !q.dataset.shown));
     const won = p < 0; $('#lobby').hidden = this.on; $('#battle').hidden = !this.on; $('#wonBox').hidden = !won || this.on; $('#modes').hidden = won; $('#lobbyText').hidden = won;
     g.forEach((x, i) => x.forEach(q => q.hidden = i !== this.phase)); $('#phaseName').textContent = `Phase ${this.phase + 1} / ${L.phases.length} — ${L.phases[this.phase]}`; this.bars(); TJN.paint(); },
   start(mode) { this.practice = mode === 'practice'; this.on = true; this.wait = false; if (this.time <= 0) this.time = 60; this.view(); this.run(); body(); scrollTo(0, 0); t0 = Date.now(); },
@@ -836,7 +839,9 @@ const fight = {
     this.tick = setInterval(() => { if (this.wait) return; this.time--; this.bars(); tone([[0, this.time <= 10 ? 800 : 440, 0, .08, 'square', .03]]); if (this.time <= 0) this.lose(); }, 1000); },
   hit(ok) { this.hold(false); if (!this.practice && !ok) { this.time = Math.max(0, this.time - 10); this.hp = Math.max(0, this.hp - 10); }
     this.bars(); shake($('.hud .mon')); if (!ok) { if (!this.practice && this.time <= 0) this.lose(); return; }
-    if (!this.left()) return this.win(); const g = this.groups()[this.phase]; if (g.every(q => q.dataset.s === 'ok')) { const n = this.phase + 1; setTimeout(() => { toast(ic('swords') + `Phase ${n} Cleared!`); this.view(); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); }, 1500); } },
+    if (!this.left()) return this.win(); this.step(); },
+  step() { const n = this.phase, g = this.groups()[n]; if (this.aim() === n) return;
+    setTimeout(() => { if (!this.on || this.phase !== n || this.aim() === n) return; if (g.every(q => q.dataset.s === 'ok')) toast(ic('swords') + `Phase ${n + 1} Cleared!`); this.view(); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); }, 1500); },
   win() { clearInterval(this.tick); this.on = false; st.bossResult = 'Victory'; unlock('boss-defeat'); once('bossVictory', 100, 'Final Boss Defeated! +100 XP'); setTimeout(() => { document.body.classList.remove('fight'); this.view(); after(); show('won'); confetti(90); }, 900); },
   lose() { clearInterval(this.tick); this.on = false; document.body.classList.remove('fight'); this.view(); show('lost'); },
   restart() { clearInterval(this.tick); this.on = this.wait = false; this.time = 60; this.hp = 100; document.body.classList.remove('fight'); this.view(); },

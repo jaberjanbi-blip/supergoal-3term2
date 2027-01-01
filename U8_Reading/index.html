@@ -484,7 +484,9 @@ textarea{font:inherit;color:inherit;width:100%;min-height:92px;border:2px solid 
 .pass{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 18px 8px;font-size:18.5px;line-height:1.95}.pass p{margin-bottom:14px;text-align:left}.pass h4{font-size:23px;font-weight:700;line-height:1.4;text-align:center;margin-bottom:14px}.pass h4 small{display:block;font-size:16px;color:var(--mute);font-weight:500}
 .pass p.sub{font-weight:700;font-size:1.06em;line-height:1.5;margin:20px 0 8px}.pass h4+p.sub{margin-top:0}.pass p.li{position:relative;padding-left:24px;margin-bottom:10px}.pass p.li::before{content:'';position:absolute;left:4px;top:.75em;width:9px;height:9px;border-radius:50%;background:var(--u)}
 .pass h4 small{text-align:center}.pb{direction:ltr}.pb span{text-align:center}
-.pass mark{background:none;color:var(--u-text);font-weight:700}.sn{border-radius:7px;transition:background .2s;-webkit-box-decoration-break:clone;box-decoration-break:clone}.pass .sn{padding:2px 1px}.sn.lit{background:#FFCF3F;color:#14203F}.sn.lit mark{color:#143FC0}.wd{cursor:pointer;border-radius:5px}.wd:hover,.wd.tapped{background:var(--u);color:#fff}.wd:hover mark,.wd.tapped mark,mark:has(.tapped){color:#fff}
+/* the marked words: blue by day, bright turquoise at night (Jaber, Jan 1 2027: not clear in dark mode) */
+:root{--hl:var(--u-text);--hl-l:var(--u)}:root[data-dark]{--hl:#34DDD9;--hl-l:#34DDD9}
+.pass mark{background:none;color:var(--hl);font-weight:700}.sn{border-radius:7px;transition:background .2s;-webkit-box-decoration-break:clone;box-decoration-break:clone}.pass .sn{padding:2px 1px}.sn.lit{background:#FFCF3F;color:#14203F}.sn.lit mark{color:#143FC0}.wd{cursor:pointer;border-radius:5px}.wd:hover,.wd.tapped{background:var(--u);color:#fff}.wd:hover mark,.wd.tapped mark,mark:has(.tapped){color:#fff}
 /* the sentences around an answer, and the way back to its question: seen only after "Find it in the text" */
 .pass .sn.area{background:var(--fit);box-shadow:0 0 0 3px var(--fit)}.pass .sn.area.lit{background:#FFCF3F;box-shadow:0 0 0 3px #FFCF3F}
 .pass .sn.area{border-bottom:2.5px solid var(--fit-l)}:root{--fit:#A9ECEF;--fit-l:#067C8D}:root[data-dark]{--fit:#17525F;--fit-l:#34DDD9}:root[data-dark] .sn.area:not(.lit) mark{color:#CFE0FF}
@@ -580,6 +582,8 @@ textarea{font:inherit;color:inherit;width:100%;min-height:92px;border:2px solid 
 .wps{border-top:1.5px solid rgba(255,255,255,.28);padding:9px 6px 3px;font-size:18.5px;line-height:1.85;font-weight:500;text-align:right}
 .wp button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .pass .sn.wpm:not(.lit){background:var(--u-soft);border-bottom:2.5px solid var(--u-text)}
+/* at night a waiting item's number: turquoise in a turquoise ring; solved and wrong stay filled green and pink. Here, so that only the reading lessons get it (the other 71 wait for his word; then move it to kit.css) */
+:root[data-dark] .q:not([data-s=ok]):not([data-s=bad]) .num{background:#0F3440;color:#34DDD9;box-shadow:inset 0 0 0 2px #34DDD9}
 .chal .wp{display:none!important}@media print{.wp{display:none}}
 @media(min-width:1080px){.wps{font-size:20px}.wpw b{font-size:19px}.wpw span{font-size:22px}}
 

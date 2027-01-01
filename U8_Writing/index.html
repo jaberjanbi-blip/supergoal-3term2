@@ -195,6 +195,8 @@ html[dir]{text-align:start}[dir=rtl]{text-align:right}html[dir=rtl]{text-align:s
 .q .row{display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:start}
 .q .num{width:32px;height:32px;border-radius:50%;background:var(--u-soft);color:var(--u-text);font-weight:700;font-size:15px;display:grid;place-items:center;margin-top:1px}
 .q[data-s=ok] .num{background:var(--pos);color:var(--card)}
+/* at night a waiting item's number: turquoise in a turquoise ring (Jaber, Jan 1 2027); a solved one stays filled green */
+:root[data-dark] .q:not([data-s=ok]) .num{background:#0F3440;color:#34DDD9;box-shadow:inset 0 0 0 2px #34DDD9}
 .q .s{font-size:18px;font-weight:500;line-height:1.65;padding-top:1px;overflow-wrap:break-word}
 .q .s strong{font-weight:700;color:var(--u-text)}.q .s u{text-decoration:underline wavy var(--neg) 1.5px;text-underline-offset:5px;color:var(--neg);font-weight:700}
 .q .s .hint{color:var(--mute);font-size:16px;font-weight:400;white-space:nowrap}
@@ -430,7 +432,7 @@ body.tjn-on .q.tjn-q{position:relative;margin-top:28px}.story-screen .tx.tjn-q{p
 .opt[dir=rtl]{direction:rtl;text-align:right}.opt.off{color:var(--mute);border-color:var(--line);border-style:dashed;text-decoration:line-through}.opt.also{border-color:var(--sun);background:var(--sun-soft)}
 .opt.ok::after,.opt.bad::after{content:'';width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .opt.ok{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}.opt.bad{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")}
-.half{display:none}.easy .q:not([data-s]) .half{display:flex}.q[data-s=bad] .num{background:var(--neg);color:var(--card)}.dots i.no{background:var(--neg)}
+.half{display:none}.easy .q:not([data-s]) .half{display:flex}.q[data-s=bad] .num{background:var(--neg);color:var(--card)}:root[data-dark] .q[data-s=bad] .num{background:var(--neg);color:var(--card);box-shadow:none}.dots i.no{background:var(--neg)}
 .q .s b{color:var(--u-text);font-weight:700}.hear{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;margin-top:12px;border-radius:15px;background:var(--u);color:#fff;font-weight:600;font-size:17px}.hear:hover{background:var(--u-deep)}.hear .ic{width:26px;height:26px}.hear.on{background:var(--u-deep)}
 .q[data-s] .hear{background:var(--sunk);color:var(--ink);min-height:48px}
 /* gaps and a bank of words */
